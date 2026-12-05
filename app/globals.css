@@ -901,3 +901,7 @@ select.input, .select-wrap select { appearance: none; -webkit-appearance: none; 
 .tl--ferma .tl__comandi { margin-top: 0; }
 .tl--ferma .tl__linea::after { transition: width 0.12s linear; }
 .tl__foto.tl__foto--colore img { filter: none; }
+/* l'anno non viene tagliato (le "g" di Oggi scendono sotto la riga) e non tocca la linea degli anni */
+.tl__tappa.is-on .tl__anno { clip-path: inset(-50% -10% -60% -10%); }
+.tl__scena { padding-bottom: clamp(44px, 5.5vw, 76px); }
+@media (max-width: 799px) { .tl__scena { padding-bottom: 0; } }
