@@ -8,6 +8,7 @@ import { urlRisultati } from '@/lib/url';
 
 /** Campo di ricerca (mentre scrivi) e filtri per categoria. */
 export default function RicercaArticoli({ cat, q, totale }: { cat: string; q: string; totale: number }) {
+  const [catAperte, setCatAperte] = useState(false);
   const router = useRouter();
   const [testo, setTesto] = useState(q);
   const [inCorso, avvia] = useTransition();
@@ -42,13 +43,32 @@ export default function RicercaArticoli({ cat, q, totale }: { cat: string; q: st
           {totale === 1 ? '1 articolo' : `${totale} articoli`}
         </span>
       </div>
-      <nav style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 14 }} aria-label="Categorie">
+      <nav className="cat-chips" style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 14 }} aria-label="Categorie">
         {['Tutti', ...CATEGORIE].map((c) => (
           <Link key={c} href={urlRisultati(c, testo.trim())} className={`chip${c === cat ? ' chip--on' : ''}`} scroll={false} aria-current={c === cat ? 'true' : undefined}>
             {c}
           </Link>
         ))}
       </nav>
+      {/* su telefono le categorie stanno in un accordion */}
+      <details className="cat-acc" open={catAperte} onToggle={(e) => setCatAperte(e.currentTarget.open)}>
+        <summary>
+          Categoria: <b>{cat}</b>
+        </summary>
+        <nav aria-label="Categorie" className="cat-acc__lista">
+          {['Tutti', ...CATEGORIE].map((c) => (
+            <Link
+              key={c}
+              href={urlRisultati(c, testo.trim())}
+              scroll={false}
+              aria-current={c === cat ? 'true' : undefined}
+              onClick={() => setCatAperte(false)}
+            >
+              {c}
+            </Link>
+          ))}
+        </nav>
+      </details>
     </>
   );
 }

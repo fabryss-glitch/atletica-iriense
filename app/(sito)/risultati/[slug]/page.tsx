@@ -5,7 +5,7 @@ import ArticoloView from '@/components/ArticoloView';
 import PostCard from '@/components/PostCard';
 import { articoloDaSlug, articoliRecenti } from '@/lib/contenuti';
 import { normalizzaSlug } from '@/lib/supabase';
-import { indirizzoSito } from '@/lib/url';
+import { indirizzoSito, urlRisultati } from '@/lib/url';
 
 // Le pagine si generano alla prima visita e si aggiornano ogni minuto:
 // un articolo appena pubblicato dall'area riservata compare entro 60 secondi.
@@ -62,9 +62,16 @@ export default async function ArticoloPage({ params }: Props) {
         a={a}
         urlCondivisione={`${sito}/risultati/${a.slug}`}
         indietro={
-          <Link href="/risultati" className="art-hero__back">
-            ← Tutti i risultati
-          </Link>
+          <nav aria-label="Percorso" className="art-hero__back">
+            <ol className="briciole">
+              <li>
+                <Link href="/risultati">← Tutti i risultati</Link>
+              </li>
+              <li>
+                <Link href={urlRisultati(a.category, '')}>{a.category}</Link>
+              </li>
+            </ol>
+          </nav>
         }
       />
 
