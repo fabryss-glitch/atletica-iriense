@@ -587,3 +587,19 @@ textarea.input { resize: vertical; line-height: 1.55; }
 :root { --blue: #2b66ad; }
 /* i link dentro il testo si riconoscono anche senza vedere il colore */
 .prose a, p a:not(.btn) { text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+
+/* scheda "Iscrizioni aperte" in home: foto a sinistra, testo a destra su azzurro pieno */
+.feature--split { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); background: var(--azzurro-deep); }
+.feature--split > img { position: relative; inset: auto; height: 100%; min-height: 300px; object-position: 80% 40%; }
+.feature--split .feature__body { max-width: none; justify-content: center; }
+@media (max-width: 799px) {
+  .feature--split { grid-template-columns: 1fr; }
+  .feature--split > img { height: 260px; min-height: 0; }
+}
+/* variante a specchio: testo a sinistra, foto a destra (su telefono la foto resta sopra) */
+.feature--split-inv { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+.feature--split-inv > img { order: 2; }
+@media (max-width: 799px) {
+  .feature--split-inv { grid-template-columns: 1fr; }
+  .feature--split-inv > img { order: 0; }
+}

@@ -95,10 +95,9 @@ export default async function Home() {
       <section style={{ padding: 'clamp(30px,5vw,50px) 0 0' }}>
         <div className="wrap" style={{ display: 'flex', flexDirection: 'column', gap: 'clamp(18px,3vw,28px)' }}>
           <h2 className="sr-only">In primo piano</h2>
-          <article className="feature">
+          <article className="feature feature--split feature--split-inv">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={FOTO.corsi} srcSet={srcSetDi(FOTO.corsi)} sizes={MISURE.piena} alt="" loading="lazy" decoding="async" style={{ objectPosition: '50% 40%' }} />
-            <div className="feature__shade" style={{ background: 'linear-gradient(100deg,rgba(20,22,26,.9) 0%,rgba(20,22,26,.72) 42%,rgba(20,22,26,.12) 78%)' }} />
+            <img src={FOTO.corsi} srcSet={srcSetDi(FOTO.corsi)} sizes="(min-width: 800px) 760px, 100vw" alt="" loading="lazy" decoding="async" style={{ objectPosition: '45% 40%' }} />
             <div className="feature__body">
               <div className="eyebrow eyebrow--light">Corsi</div>
               <h3>Cresciamo correndo</h3>
@@ -110,10 +109,9 @@ export default async function Home() {
             </div>
           </article>
 
-          <article className="feature" style={{ justifyContent: 'flex-end' }}>
+          <article className="feature feature--split">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={FOTO.appuntamenti} srcSet={srcSetDi(FOTO.appuntamenti)} sizes={MISURE.piena} alt="" loading="lazy" decoding="async" style={{ objectPosition: '30% 45%' }} />
-            <div className="feature__shade" style={{ background: 'linear-gradient(260deg,rgba(20,22,26,.94) 0%,rgba(20,22,26,.88) 50%,rgba(20,22,26,.55) 85%,rgba(20,22,26,.35) 100%)' }} />
+            <img src={FOTO.appuntamenti} srcSet={srcSetDi(FOTO.appuntamenti)} sizes="(min-width: 800px) 760px, 100vw" alt="" loading="lazy" decoding="async" />
             <div className="feature__body">
               <div className="eyebrow eyebrow--light">Stagione 2026-2027</div>
               <h3>Iscrizioni aperte</h3>
