@@ -613,12 +613,6 @@ textarea.input { resize: vertical; line-height: 1.55; }
 /* ---------- Pagina Record ---------- */
 
 
-.primatisti { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 10px; }
-.primatisti button { display: flex; gap: 16px; align-items: flex-start; width: 100%; text-align: left; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 18px; cursor: pointer; font: inherit; color: var(--ink); transition: border-color 0.15s; }
-.primatisti button:hover { border-color: var(--azzurro); }
-.primatisti__n { flex: 0 0 auto; font-size: 34px; font-weight: 700; line-height: 1; color: var(--azzurro); }
-.primatisti__nome { display: block; font-weight: 800; text-transform: uppercase; letter-spacing: -0.01em; font-size: 18px; }
-.primatisti__gare { display: block; margin-top: 4px; font-size: 14px; line-height: 1.45; color: var(--muted); }
 
 .record-filtri { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
 .record-chip { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 14px; }
@@ -753,7 +747,7 @@ a.fb, a.fb:hover { color: #fff; text-decoration: none; }
 .record-invito__titolo { display: block; font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; font-size: clamp(24px, 3vw, 36px); }
 .record-invito__testo { display: block; margin-top: 8px; font-size: 16px; color: rgba(255, 255, 255, 0.9); }
 
-/* ---------- Record: tabellone, colonne, podio ---------- */
+/* ---------- Record: tabellone ---------- */
 .tabellone { padding: clamp(30px, 5vw, 64px); min-height: clamp(380px, 44vw, 520px); display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; }
 .tabellone .fb__img { object-position: 50% 40%; }
 .tabellone__titolo { margin: 0; font-size: clamp(16px, 1.6vw, 20px); font-weight: 700; color: var(--blue-light); }
@@ -764,33 +758,11 @@ a.fb, a.fb:hover { color: #fff; text-decoration: none; }
 .tabellone__chi { margin: 6px 0 0; font-size: clamp(18px, 2vw, 24px); font-weight: 600; }
 .tabellone__recenti { margin: 0; font-size: 15px; color: rgba(255, 255, 255, 0.85); }
 
-.colonne { list-style: none; margin: 30px 0 0; padding: 0; display: flex; align-items: flex-end; gap: clamp(6px, 1.4vw, 16px); height: 260px; border-bottom: 2px solid var(--ink); }
-.colonne li { flex: 1 1 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; position: relative; }
-.colonne__barra { width: 100%; height: var(--h); min-height: 4px; border-radius: 6px 6px 0 0; background: var(--azzurro-tint); border: 1px solid rgba(36, 99, 180, 0.35); border-bottom: 0; transition: background 0.2s; }
-.colonne li.is-top .colonne__barra { background: var(--azzurro); border-color: var(--azzurro); }
-.colonne__n { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
-.colonne__anno { position: absolute; bottom: -30px; font-weight: 800; font-size: clamp(14px, 1.6vw, 20px); }
-.colonne + * { margin-top: 40px; }
-section:has(> .wrap > .colonne) { padding-bottom: 36px !important; }
 
-.podio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: clamp(8px, 1.5vw, 16px); margin-top: 32px; max-width: 900px; }
-.podio__gradino { display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; background: none; border: 0; padding: 0; text-align: center; font: inherit; color: var(--ink); cursor: pointer; }
-.podio__nome { font-weight: 800; text-transform: uppercase; letter-spacing: -0.01em; font-size: clamp(15px, 1.8vw, 22px); line-height: 1.05; }
-.podio__gare { font-size: 13px; color: var(--muted); line-height: 1.4; min-height: 2.8em; padding: 0 4px; }
-.podio__blocco { display: flex; flex-direction: column; justify-content: center; align-items: center; margin-top: 8px; border-radius: 8px 8px 0 0; background: var(--azzurro-deep); color: #fff; transition: background 0.2s; }
-.podio__gradino--1 .podio__blocco { height: 200px; background: var(--azzurro); }
-.podio__gradino--2 .podio__blocco { height: 150px; }
-.podio__gradino--3 .podio__blocco { height: 115px; }
-.podio__n { font-weight: 800; font-size: clamp(40px, 6vw, 72px); line-height: 1; letter-spacing: -0.04em; }
-.podio__rec { font-size: 13px; font-weight: 600; color: var(--blue-light); }
-.podio__gradino:hover .podio__blocco { background: var(--tartan); }
-.podio__gradino:focus-visible { outline: 3px solid var(--azzurro); outline-offset: 4px; border-radius: 8px; }
-@media (max-width: 599px) { .podio__gradino--1 .podio__blocco { height: 150px; } .podio__gradino--2 .podio__blocco { height: 110px; } .podio__gradino--3 .podio__blocco { height: 85px; } }
 
 /* invito ai record nella Società, più grande */
 .record-invito { min-height: clamp(300px, 34vw, 420px); align-items: flex-end; }
 .record-invito__num { font-size: clamp(90px, 14vw, 200px); color: #fff; }
-.podio__gradino--1 .podio__rec { color: #fff; }
 
 /* ---------- Animazioni ed effetti (attivi solo con JS e senza riduzione del movimento) ---------- */
 .anim :is(.title-xl, .title-lg, .display):not(.is-in) { clip-path: inset(0 0 100% 0); transform: translateY(0.35em); }

@@ -15,8 +15,6 @@ const ANNO = 2026;
 
 export default function RecordPage() {
   const s = statistiche(ANNO);
-  const massimo = Math.max(...s.decenni.map((d) => d.n));
-  const decennioTop = s.decenni.find((d) => d.n === massimo)?.decennio ?? 1980;
 
   const righe: RigaRecord[] = TUTTI_I_RECORD.map((r) => ({
     spec: r.spec,
@@ -29,11 +27,6 @@ export default function RecordPage() {
     settore: r.settore,
   }));
 
-  const primatisti = s.primatisti.map((p) => ({
-    atleta: nomeLeggibile(p.atleta),
-    n: p.voci.length,
-    gare: [...new Set(p.voci.map((v) => v.spec))].join(', '),
-  }));
 
   const l = s.longevo;
 
@@ -80,25 +73,7 @@ export default function RecordPage() {
         </section>
       )}
 
-      <section style={{ padding: 'clamp(40px,6vw,70px) 0 0' }}>
-        <div className="wrap">
-          <h2 className="title-lg">Record per decennio</h2>
-          <p style={{ margin: '14px 0 0', fontSize: 17, color: 'var(--muted)', maxWidth: 620 }}>
-            Quando sono stati stabiliti i record ancora imbattuti. Quelli degli anni &apos;{String(decennioTop).slice(2)} sono i più numerosi.
-          </p>
-          <ol className="colonne" aria-label="Record imbattuti per decennio">
-            {s.decenni.map((d) => (
-              <li key={d.decennio} style={{ ['--h' as string]: `${(d.n / massimo) * 100}%` }} className={d.decennio === decennioTop ? 'is-top' : undefined}>
-                <span className="colonne__n mono">{d.n}</span>
-                <span className="colonne__barra" aria-hidden="true" />
-                <span className="colonne__anno">&apos;{String(d.decennio).slice(2)}</span>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <RecordEsplora righe={righe} fasce={FASCE} primatisti={primatisti} />
+      <RecordEsplora righe={righe} fasce={FASCE} />
 
       <section style={{ padding: 'clamp(30px,5vw,60px) 0' }}>
         <div className="wrap">

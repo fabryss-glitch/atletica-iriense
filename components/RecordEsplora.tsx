@@ -22,11 +22,9 @@ const normalizza = (s: string) => s.toLowerCase().normalize('NFD').replace(/\p{D
 export default function RecordEsplora({
   righe,
   fasce,
-  primatisti,
 }: {
   righe: RigaRecord[];
   fasce: readonly string[];
-  primatisti: Array<{ atleta: string; n: number; gare: string }>;
 }) {
   const [testo, setTesto] = useState('');
   const [settore, setSettore] = useState<'' | 'F' | 'M'>('');
@@ -48,14 +46,6 @@ export default function RecordEsplora({
     return filtrate;
   }, [righe, testo, settore, fascia, ordine]);
 
-  const cerca = (nome: string) => {
-    setTesto(nome);
-    setSettore('');
-    setFascia('');
-    setQuanti(PASSO);
-    document.getElementById('cerca')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
-  };
-
   const azzera = () => {
     setTesto('');
     setSettore('');
@@ -68,48 +58,6 @@ export default function RecordEsplora({
 
   return (
     <>
-      <section style={{ padding: 'clamp(30px,5vw,60px) 0' }}>
-        <div className="wrap">
-          <div className="rule-top">
-            <h2 className="title-lg">Chi ne ha di più</h2>
-            <p style={{ margin: '14px 0 0', fontSize: 17, color: 'var(--muted)', maxWidth: 620 }}>
-              Il podio di chi detiene più record individuali ancora imbattuti. Tocca un nome per vedere tutti i suoi primati.
-            </p>
-            <div className="podio">
-              {[1, 0, 2].map((pos) => {
-                const p = primatisti[pos];
-                if (!p) return null;
-                return (
-                  <button type="button" key={p.atleta} className={`podio__gradino podio__gradino--${pos + 1}`} onClick={() => cerca(p.atleta)}>
-                    <span className="podio__nome">{p.atleta}</span>
-                    <span className="podio__gare">{p.gare}</span>
-                    <span className="podio__blocco">
-                      <span className="podio__n">{p.n}</span>
-                      <span className="podio__rec">record</span>
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-            {primatisti.length > 3 && (
-              <ol className="primatisti" start={4}>
-                {primatisti.slice(3).map((p) => (
-                  <li key={p.atleta}>
-                    <button type="button" onClick={() => cerca(p.atleta)}>
-                      <span className="primatisti__n mono">{p.n}</span>
-                      <span>
-                        <span className="primatisti__nome">{p.atleta}</span>
-                        <span className="primatisti__gare">{p.gare}</span>
-                      </span>
-                    </button>
-                  </li>
-                ))}
-              </ol>
-            )}
-          </div>
-        </div>
-      </section>
-
       <section id="cerca" style={{ padding: 'clamp(30px,5vw,60px) 0', scrollMarginTop: 80 }}>
         <div className="wrap">
           <div className="rule-top">
