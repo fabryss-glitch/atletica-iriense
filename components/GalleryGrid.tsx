@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CATEGORIE, type Foto } from '@/lib/supabase';
 import { MISURE, fotoA, srcSetDi } from '@/lib/foto';
+import { createPortal } from 'react-dom';
 
 const PASSO = 24;
 
@@ -102,7 +103,8 @@ export default function GalleryGrid({ foto }: { foto: Foto[] }) {
         </div>
       )}
 
-      {corrente && aperta !== null && (
+      {/* la galleria a schermo intero va direttamente nel body: dentro <main> finiva sotto il menu */}
+      {corrente && aperta !== null && createPortal(
         <div className="lightbox" role="dialog" aria-modal="true" aria-label="Galleria a schermo intero">
           <div className="lightbox__top">
             <div style={{ display: 'flex', alignItems: 'baseline', gap: 14, minWidth: 0 }}>
@@ -149,7 +151,8 @@ export default function GalleryGrid({ foto }: { foto: Foto[] }) {
               ))}
             </div>
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </>
   );

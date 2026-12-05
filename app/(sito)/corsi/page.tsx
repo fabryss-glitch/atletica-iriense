@@ -130,7 +130,7 @@ export default function CorsiPage() {
 
       <section className="dark" style={{ padding: 'clamp(40px,6vw,64px) 0', margin: 'clamp(20px,3vw,32px) 0' }}>
         <div className="wrap">
-          <div className="eyebrow eyebrow--light">In breve</div>
+          <div className="eyebrow eyebrow--light" style={{ color: '#fff' }}>In breve</div>
           <div className="info-grid">
             {INFO.map((i) => (
               <div key={i.k}>

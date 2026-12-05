@@ -931,3 +931,12 @@ select.input, .select-wrap select { appearance: none; -webkit-appearance: none; 
 .adm-account__menu button:hover, .adm-account__menu button:focus-visible { background: rgba(63, 124, 196, 0.1); }
 .adm-account__menu .adm-account__esci { color: var(--red); }
 .adm-link { align-self: flex-start; font-size: 14px; font-weight: 600; color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Video dell'hero: niente tasto play di sistema se il telefono blocca l'avvio automatico */
+.hero video::-webkit-media-controls, .hero video::-webkit-media-controls-start-playback-button, .hero video::-webkit-media-controls-overlay-play-button { display: none !important; -webkit-appearance: none; }
+
+/* Su telefono i bottoni delle bande blu occupano tutta la larghezza */
+@media (max-width: 599px) {
+  .cta-band > div:last-child { width: 100%; flex-direction: column; }
+  .cta-band .btn { width: 100%; justify-content: center; text-align: center; }
+}
