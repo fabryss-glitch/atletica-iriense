@@ -4,6 +4,7 @@ import { MISURE, srcSetDi } from '@/lib/foto';
 import { MODULO_ISCRIZIONE } from '@/lib/link';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/corsi' },
   title: 'Corsi per bambini e ragazzi',
   description: 'Corsi di atletica leggera al Campo Giovani di Voghera dai 3 anni alle scuole superiori. Iscrizioni aperte tutto l’anno.',
 };

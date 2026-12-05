@@ -1,4 +1,6 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
+import { preload } from 'react-dom';
 import HeroVideo from '@/components/HeroVideo';
 import PostCard from '@/components/PostCard';
 import { articoliRecenti } from '@/lib/contenuti';
@@ -6,6 +8,8 @@ import { indirizzoSito } from '@/lib/url';
 import { MISURE, srcSetDi } from '@/lib/foto';
 
 export const revalidate = 60;
+
+export const metadata: Metadata = { alternates: { canonical: '/' } };
 
 const FOTO = {
   corsi: '/foto/via-alla-batteria-100m.jpg',
@@ -35,13 +39,15 @@ const SCHEDA = {
 };
 
 export default async function Home() {
+  // l'anteprima del video è la prima cosa grande che si vede: la scarichiamo subito
+  preload('/assets/hero-poster.jpg', { as: 'image', fetchPriority: 'high' });
   const inEvidenza = await articoliRecenti(3);
 
   return (
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(SCHEDA) }} />
       <section className="hero">
-        <HeroVideo src="/assets/hero-iriense.mp4" />
+        <HeroVideo src="/assets/hero-iriense.mp4" poster="/assets/hero-poster.jpg" />
         <div className="hero__shade" />
         <div className="wrap hero__content">
           <div className="hero__kicker">Società di atletica leggera · Voghera</div>

@@ -5,6 +5,7 @@ import { fotoGallery } from '@/lib/contenuti';
 export const revalidate = 60;
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/gallery' },
   title: 'Gallery',
   description: "Podi, partenze, gruppi e volti dell'Atletica Iriense: le foto di oltre cinquant'anni al Campo Giovani.",
 };

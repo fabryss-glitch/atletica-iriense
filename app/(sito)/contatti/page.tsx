@@ -3,6 +3,7 @@ import ContattiForm from '@/components/ContattiForm';
 import { FACEBOOK } from '@/lib/link';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/contatti' },
   title: 'Contatti',
   description: 'Atletica Iriense Voghera: Campo Giovani, Via Luigi Barbieri 182, 27058 Voghera (PV). Scrivici per iscrizioni, tesseramento e corsi.',
 };

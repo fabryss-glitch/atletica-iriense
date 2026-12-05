@@ -45,6 +45,11 @@ Le sei corsie verticali di sfondo del design originale sono state tolte su richi
 - Le sei categorie sono fisse anche nel database: Assoluti, Amatori, Giovanile, Gare organizzate, Comunicazioni, Altre gare.
 - Il corpo degli articoli è HTML scritto solo da utenti autenticati; incollando testo nell'editor si tiene solo il testo semplice.
 - La `service_role key` non va mai in variabili `NEXT_PUBLIC_`, nel codice o su GitHub.
+- Accessibilità: a dicembre 2026 axe-core dava 0 violazioni WCAG 2.2 AA su tutte le pagine. Testi grigi almeno
+  `rgba(20,22,26,.66)` su carta, `--blue` #2b66ad per i testi, link nel testo sottolineati, nessun salto di livello nei titoli
+  (dove serve un h2 solo per i lettori di schermo si usa `sr-only`).
+- Prestazioni: video in `public/assets` compressi (home 1,4 MB, con `hero-poster.jpg` precaricato); foto, video e documenti
+  in cache una settimana (`next.config.ts`). Ogni pagina ha `alternates.canonical`; l'immagine di condivisione è `app/opengraph-image.jpg`.
 - Attenzione: scrivendo `\u0300-\u036f` in un file, alcuni strumenti lo convertono in caratteri reali invisibili. Controllare dopo.
 
 ## Variabili d'ambiente

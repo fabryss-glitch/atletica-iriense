@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { MODULO_ISCRIZIONE, REGOLAMENTO_PDF } from '@/lib/link';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/regolamento' },
   title: 'Regolamento',
   description:
     'Regolamento dell’A.S.D. Atletica Iriense: tesseramento, certificati medici, tariffe del Campo Giovani, rimborsi, divisa e convenzioni.',

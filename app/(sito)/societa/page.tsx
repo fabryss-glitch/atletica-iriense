@@ -7,6 +7,7 @@ import { MISURE, srcSetDi } from '@/lib/foto';
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/societa' },
   title: 'La società',
   description: "Settant'anni di corsa, salti e lanci: storia, staff, allenamenti, amatori e record dell'Atletica Iriense Voghera.",
 };

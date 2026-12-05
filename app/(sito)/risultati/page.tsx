@@ -7,6 +7,7 @@ import { cercaArticoli } from '@/lib/contenuti';
 import { CATEGORIE } from '@/lib/supabase';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/risultati' },
   title: 'Articoli e risultati',
   description: "Il racconto di tutte le trasferte dell'Atletica Iriense: pista, strada e cross, dal 2005 a oggi.",
 };

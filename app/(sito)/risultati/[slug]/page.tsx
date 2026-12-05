@@ -24,6 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: a.title,
     description: a.excerpt ?? undefined,
+    alternates: { canonical: `/risultati/${a.slug}` },
     openGraph: { title: a.title, description: a.excerpt ?? undefined, images: a.images?.[0] ? [a.images[0]] : undefined, type: 'article' },
   };
 }
@@ -40,9 +41,23 @@ export default async function ArticoloPage({ params }: Props) {
 
   const altri = await articoliRecenti(3, a.slug);
   const sito = indirizzoSito();
+  // dati strutturati per Google (articolo di notizie della società)
+  const scheda = {
+    '@context': 'https://schema.org',
+    '@type': 'NewsArticle',
+    headline: a.title.slice(0, 110),
+    description: a.excerpt ?? undefined,
+    datePublished: a.date_iso ?? undefined,
+    image: a.images?.length ? a.images.slice(0, 3) : [`${sito}/opengraph-image.jpg`],
+    mainEntityOfPage: `${sito}/risultati/${a.slug}`,
+    articleSection: a.category,
+    author: { '@type': 'Organization', name: 'Atletica Iriense Voghera', url: sito },
+    publisher: { '@type': 'Organization', name: 'Atletica Iriense Voghera', logo: { '@type': 'ImageObject', url: `${sito}/assets/logo-iriense.png` } },
+  };
 
   return (
     <main>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(scheda).replace(/</g, '\\u003c') }} />
       <ArticoloView
         a={a}
         urlCondivisione={`${sito}/risultati/${a.slug}`}
