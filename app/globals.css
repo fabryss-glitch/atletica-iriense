@@ -538,3 +538,44 @@ textarea.input { resize: vertical; line-height: 1.55; }
   .gruppo__anni { flex-basis: 100%; font-size: 15px; }
   .gruppo__etichetta { display: inline; font-family: inherit; font-weight: 500; color: var(--muted); }
 }
+
+/* ==========================================================
+   Più colore bianco-azzurro (richiesta della società, dicembre 2026)
+   Le superfici scure diventano azzurro Iriense, il blu delle maglie.
+   Tutto qui: per tornare al nero basta togliere questo blocco.
+   ========================================================== */
+:root {
+  --azzurro: #2463b4;       /* maglie della società */
+  --azzurro-deep: #163f78;  /* fasce profonde */
+  --azzurro-tint: #e7effa;  /* fondi chiari */
+}
+
+/* sezioni e fasce: da inchiostro ad azzurro (il footer resta nero, scelta di Fab) */
+.dark, .cta-band { background: linear-gradient(135deg, var(--azzurro) 0%, var(--azzurro-deep) 100%); }
+.fascia--dark { background: var(--azzurro-deep); }
+
+/* sul blu, il blu chiaro diventa quasi bianco per restare leggibile */
+.dark, .cta-band, .fascia--dark, .feature, .banner { --blue-light: #cfe2fa; }
+.dark .stats span, .info-grid .k { color: rgba(255, 255, 255, 0.7); }
+
+/* pulsanti principali in azzurro */
+.btn--dark, .nav__cta { background: var(--azzurro); color: #fff; }
+.btn--dark:hover, .nav__cta:hover { background: var(--azzurro-deep); color: #fff; }
+.btn--light:hover { background: #fff; color: var(--azzurro); }
+.newsletter button:hover { background: #fff; color: var(--azzurro); }
+
+/* intestazione: filo azzurro sotto la barra, a tutta larghezza */
+.header { border-bottom: 3px solid var(--azzurro); }
+
+/* dettagli */
+.eyebrow { color: var(--azzurro); }
+.tab[aria-selected='true'] { border-color: var(--azzurro); }
+.chip:hover { border-color: var(--azzurro); color: var(--azzurro); }
+.chip--on, .chip--on:hover { background: var(--azzurro); border-color: var(--azzurro); color: #fff; }
+.fascia { border-top: 4px solid var(--azzurro); }
+.fascia--dark { border-top-color: var(--blue-light); }
+.trow:hover { background: var(--azzurro-tint); }
+.gruppo__cat { color: var(--azzurro-deep); }
+
+/* foto grandi della home: sfumatura con una punta di azzurro */
+.hero__shade { background: linear-gradient(180deg, rgba(22, 63, 120, 0.4) 0%, rgba(20, 22, 26, 0.15) 45%, rgba(22, 63, 120, 0.85) 100%); }
