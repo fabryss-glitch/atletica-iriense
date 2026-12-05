@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { fotoStoriche } from '@/lib/contenuti';
 import { MISURE, srcSetDi } from '@/lib/foto';
-import { statistiche } from '@/lib/record';
+import { FASCE, TUTTI_I_RECORD, fasciaDi, statistiche } from '@/lib/record';
+import { GRUPPI } from '@/lib/corsi';
 import Contatore from '@/components/Contatore';
-import Nastro from '@/components/Nastro';
 import TestoProgressivo from '@/components/TestoProgressivo';
 import IndiceLaterale from '@/components/IndiceLaterale';
 import TimelineStoria, { type Tappa } from '@/components/TimelineStoria';
@@ -28,11 +28,33 @@ const ANCORE = [
 ];
 
 const VALORI = [
-  { nome: 'Impegno', testo: 'Ci si allena con costanza, dal primo giro di pista alla gara più importante della stagione.' },
-  { nome: 'Rispetto', testo: 'Per i compagni, gli avversari, i tecnici, i giudici e il campo che ci ospita.' },
-  { nome: 'Condivisione', testo: 'Piccoli, assoluti e master sulla stessa pista: chi ha più esperienza la passa a chi arriva.' },
-  { nome: 'Divertimento', testo: 'Al campo si viene prima di tutto perché correre, saltare e lanciare è bello.' },
+  { icona: 'cronometro', nome: 'Impegno', testo: 'Ci si allena con costanza, dal primo giro di pista alla gara più importante della stagione.' },
+  { icona: 'mani', nome: 'Rispetto', testo: 'Per i compagni, gli avversari, i tecnici, i giudici e il campo che ci ospita.' },
+  { icona: 'testimone', nome: 'Condivisione', testo: 'Piccoli, assoluti e master sulla stessa pista: chi ha più esperienza la passa a chi arriva.' },
+  { icona: 'sorriso', nome: 'Divertimento', testo: 'Al campo si viene prima di tutto perché correre, saltare e lanciare è bello.' },
 ];
+
+
+/** Icone a tratto, semplici, una per valore. */
+function Icona({ nome }: { nome: string }) {
+  const p = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
+  return (
+    <svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true" className="valore__icona">
+      {nome === 'cronometro' && (
+        <g {...p}><circle cx="16" cy="18" r="10" /><path d="M16 18l4-5M13 4h6M16 4v4M25 9l2-2" /></g>
+      )}
+      {nome === 'mani' && (
+        <g {...p}><path d="M3 15l5-5 5 2 3-2 4 1 6 4" /><path d="M29 15l-5 5-3-1" /><path d="M8 10l-5 8 6 5 3-2M12 20l3 3 2-1M15 17l4 4 2-1M18 14l4 4" /></g>
+      )}
+      {nome === 'testimone' && (
+        <g {...p}><rect x="11" y="3" width="10" height="26" rx="5" transform="rotate(45 16 16)" /><path d="M5 27l3-3M24 8l3-3" /></g>
+      )}
+      {nome === 'sorriso' && (
+        <g {...p}><circle cx="16" cy="16" r="12" /><path d="M11 19c1.5 2 3 3 5 3s3.5-1 5-3" /><path d="M12 12.5v1M20 12.5v1" /></g>
+      )}
+    </svg>
+  );
+}
 
 const TAPPE: Array<Omit<Tappa, 'foto'> & { da: number }> = [
   {
@@ -108,6 +130,7 @@ const ANIME = [
 export default async function SocietaPage() {
   const storiche = await fotoStoriche(5);
   const rec = statistiche(2026);
+  const perFascia = FASCE.map((fascia) => ({ fascia, n: TUTTI_I_RECORD.filter((r) => fasciaDi(r.cat) === fascia).length }));
 
   // ogni tappa ha una foto: in bianco e nero con il blu sopra, a colori solo "Oggi".
   // Per il periodo del Progetto Giovani si usa la foto d'archivio più vecchia, se c'è.
@@ -153,51 +176,69 @@ export default async function SocietaPage() {
           <section id="numeri" className="soc__numeri">
             <TestoProgressivo
               className="progressivo--soc"
-              testo="Una società nata da una palestra di fine Ottocento, cresciuta su una pista di periferia e diventata una famiglia di oltre centocinquanta atleti. Ecco chi siamo, in numeri."
+              testo="Una società nata da una palestra di fine Ottocento, cresciuta su una pista di periferia e diventata una famiglia di oltre centocinquanta atleti."
             />
-            <div className="bento">
-              <div className="fb bento__grande" data-anim>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img className="fb__img" src="/foto/partenza-di-gruppo-maschile.jpg" srcSet={srcSetDi('/foto/partenza-di-gruppo-maschile.jpg')} sizes="(min-width: 1000px) 560px, 100vw" alt="" loading="lazy" decoding="async" />
-                <span className="bento__num"><Contatore a={71} /></span>
-                <span className="bento__cosa">anni di attività federale, dal 1955</span>
+            <div className="numeri3">
+              <div className="numeri3__scheda numeri3__scheda--scura" data-anim>
+                <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" className="numeri3__icona">
+                  <g fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><ellipse cx="16" cy="16" rx="13" ry="8" /><ellipse cx="16" cy="16" rx="8" ry="3.5" /><path d="M16 8v-4" /></g>
+                </svg>
+                <p className="numeri3__frase">
+                  <span>Una pista di atletica completa</span> al Campo Giovani di Voghera, <span>con velocità, salti e lanci</span> per ogni età.
+                </p>
+                <span className="numeri3__nota">
+                  <span className="numeri3__interruttore" aria-hidden="true" /> Via Luigi Barbieri 182
+                </span>
               </div>
-              <div className="bento__tile bento__tile--azzurro" data-anim>
-                <span className="bento__num"><Contatore a={150} dopo="+" /></span>
-                <span className="bento__cosa">atleti tesserati, dai 3 anni ai master</span>
-              </div>
-              <div className="bento__tile" data-anim>
-                <span className="bento__num"><Contatore a={100} dopo="+" /></span>
-                <span className="bento__cosa">ragazzi ai corsi di avviamento</span>
-              </div>
-              <Link href="/record" className="bento__tile bento__tile--scuro" data-anim>
-                <span className="bento__num"><Contatore a={rec.totale} /></span>
-                <span className="bento__cosa">record sociali: scopri chi li detiene</span>
-              </Link>
-              <div className="fb bento__foto" data-anim>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img className="fb__img" src="/foto/corsie-della-pista.jpg" srcSet={srcSetDi('/foto/corsie-della-pista.jpg', 800)} sizes="(min-width: 1000px) 300px, 50vw" alt="" loading="lazy" decoding="async" />
-                <span className="bento__num"><Contatore a={50} dopo="+" /></span>
-                <span className="bento__cosa">anni sulla pista del Campo Giovani</span>
-              </div>
-            </div>
-          </section>
 
-          <section id="valori" className="fb fb--valori">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="fb__img" src="/foto/la-squadra-maschile.jpg" srcSet={srcSetDi('/foto/la-squadra-maschile.jpg')} sizes={MISURE.colonna} alt="" loading="lazy" decoding="async" />
-            <h2 className="fb__titolo">I nostri valori</h2>
-            <dl className="valori2">
-              {VALORI.map((v) => (
-                <div key={v.nome}>
-                  <dt>{v.nome}</dt>
-                  <dd>{v.testo}</dd>
-                </div>
-              ))}
+              <Link href="/corsi" className="numeri3__scheda numeri3__foto" data-anim>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/foto/spinta-sul-blocco.jpg" srcSet={srcSetDi('/foto/spinta-sul-blocco.jpg', 800)} sizes="(min-width: 1000px) 320px, 100vw" alt="Un ragazzo parte dai blocchi" loading="lazy" decoding="async" />
+                <span className="numeri3__pillola">Corsi dai 3 anni</span>
+              </Link>
+
+              <Link href="/record" className="numeri3__scheda numeri3__scheda--chiara" data-anim>
+                <span className="numeri3__num"><Contatore a={rec.totale} /></span>
+                <span className="numeri3__titolo">Record sociali</span>
+                <span className="numeri3__sotto">Primati ancora imbattuti, dagli Esordienti agli Assoluti.</span>
+                <span className="puntini" role="list" aria-label="Record per fascia d'età">
+                  {perFascia.map((f) => (
+                    <span className="puntini__riga" role="listitem" key={f.fascia}>
+                      <span className="puntini__nome">{f.fascia}</span>
+                      <span className="puntini__punti" aria-hidden="true">
+                        {Array.from({ length: Math.round(f.n / 5) }, (_, k) => (
+                          <i key={k} style={{ ['--k' as string]: k }} />
+                        ))}
+                      </span>
+                      <span className="puntini__n">{f.n}</span>
+                    </span>
+                  ))}
+                </span>
+              </Link>
+            </div>
+
+            <h3 className="numeri4__titolo">Qualche numero in più</h3>
+            <dl className="numeri4">
+              <div><dt><Contatore da={1895} a={1955} /></dt><dd>Anno della prima gara federale</dd></div>
+              <div><dt><Contatore a={150} dopo="+" /></dt><dd>Atleti tesserati</dd></div>
+              <div><dt><Contatore a={GRUPPI.length + 1} /></dt><dd>Gruppi di allenamento, più gli adulti</dd></div>
+              <div><dt>3–99</dt><dd>Anni: l&apos;età di chi corre con noi</dd></div>
             </dl>
           </section>
 
-          <div className="soc__nastro"><Nastro /></div>
+          <section id="valori" className="soc__sez">
+            <h2 className="title-xl">I nostri valori</h2>
+            <ul className="valori3">
+              {VALORI.map((v) => (
+                <li key={v.nome} data-anim>
+                  <Icona nome={v.icona} />
+                  <h3>{v.nome}</h3>
+                  <p>{v.testo}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+
 
           <section id="storia" className="soc__sez">
             <h2 className="title-xl">La nostra storia</h2>

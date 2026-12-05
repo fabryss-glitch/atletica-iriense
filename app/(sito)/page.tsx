@@ -1,5 +1,4 @@
 import Contatore from '@/components/Contatore';
-import Nastro from '@/components/Nastro';
 import TestoProgressivo from '@/components/TestoProgressivo';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -80,8 +79,6 @@ export default async function Home() {
           <div><b><Contatore a={177} /></b><span>record sociali</span></div>
         </div>
       </section>
-
-      <Nastro />
 
       <section style={{ padding: 'clamp(40px,6vw,70px) 0 clamp(20px,4vw,40px)' }}>
         <div className="wrap" style={{ display: 'flex', flexWrap: 'wrap', gap: 'clamp(16px,4vw,40px)', alignItems: 'flex-start' }}>
