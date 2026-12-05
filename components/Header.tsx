@@ -7,6 +7,7 @@ import { useEffect, useState } from 'react';
 const VOCI = [
   { href: '/societa', label: 'Società' },
   { href: '/corsi', label: 'Corsi' },
+  { href: '/record', label: 'Record' },
   { href: '/risultati', label: 'Articoli' },
   { href: '/gallery', label: 'Gallery' },
   { href: '/contatti', label: 'Contatti' },

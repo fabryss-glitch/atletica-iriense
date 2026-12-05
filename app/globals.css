@@ -306,8 +306,9 @@ textarea.input { resize: vertical; line-height: 1.55; }
 /* ---------- corsi ---------- */
 .fascia { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); border-radius: 8px; overflow: hidden; background: #fff; color: var(--ink); }
 .fascia--dark { background: var(--ink); color: var(--paper); }
-.fascia__img { min-height: clamp(220px, 26vw, 340px); background: var(--ink); }
-.fascia__img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.fascia__img { position: relative; min-height: clamp(220px, 26vw, 340px); background: var(--ink); }
+/* la foto riempie lo spazio dato dal testo, senza allungare la scheda */
+.fascia__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
 .fascia--dark .fascia__img { order: 2; }
 .fascia__body { display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: clamp(26px, 3.6vw, 48px); }
 .fascia__age { font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--blue); }
@@ -346,7 +347,10 @@ textarea.input { resize: vertical; line-height: 1.55; }
 .art-more { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px; margin-top: 26px; }
 .art-more .photo { aspect-ratio: 4 / 3; }
 .share { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-.share a { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; border: 1px solid rgba(20, 22, 26, 0.22); border-radius: 3px; padding: 8px 14px; color: var(--ink); }
+.share a { display: inline-grid; place-items: center; width: 44px; height: 44px; border: 1px solid rgba(20, 22, 26, 0.22); border-radius: 50%; color: var(--ink); transition: background 0.15s, color 0.15s, border-color 0.15s; }
+.share svg { width: 20px; height: 20px; fill: currentColor; }
+.share a.share--fb:hover { background: #1877f2; border-color: #1877f2; color: #fff; }
+.share a.share--wa:hover { background: #25d366; border-color: #25d366; color: #fff; }
 .share a:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 
 /* ---------- gallery ---------- */
@@ -531,7 +535,9 @@ textarea.input { resize: vertical; line-height: 1.55; }
 .gruppo__anni { flex: 0 0 130px; white-space: nowrap; font-weight: 700; font-size: 17px; }
 .gruppo__etichetta { display: none; }
 .gruppi-link { display: grid; text-decoration: none; transition: transform 0.2s ease; }
+.gruppi-link, .gruppi-link:hover { color: var(--paper); }
 .gruppi-link:hover { transform: translateY(-2px); }
+.gruppi-link:hover .btn--light { background: #fff; }
 @media (max-width: 599px) {
   .gruppi__thead { display: none; }
   .gruppo { gap: 10px; }
@@ -603,3 +609,67 @@ textarea.input { resize: vertical; line-height: 1.55; }
   .feature--split-inv { grid-template-columns: 1fr; }
   .feature--split-inv > img { order: 0; }
 }
+
+/* ---------- Pagina Record ---------- */
+.longevo { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(24px, 5vw, 64px); align-items: center; background: var(--azzurro-deep); color: var(--paper); border-radius: 8px; padding: clamp(28px, 5vw, 60px); }
+.longevo__anni { display: flex; flex-direction: column; line-height: 0.82; }
+.longevo__num { font-weight: 800; font-size: clamp(110px, 18vw, 240px); letter-spacing: -0.06em; }
+.longevo__unita { font-weight: 800; text-transform: uppercase; letter-spacing: 0.02em; font-size: clamp(22px, 3vw, 36px); color: var(--blue-light); margin-top: 10px; }
+.longevo__testo h2 { margin: 0 0 14px; font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; font-size: clamp(26px, 3.4vw, 42px); line-height: 1; }
+.longevo__testo p { margin: 0; font-size: clamp(17px, 1.6vw, 20px); line-height: 1.55; max-width: 52ch; }
+.longevo__testo b { color: var(--blue-light); }
+.longevo__recenti { margin-top: 18px !important; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.22); font-size: 15px !important; color: rgba(255, 255, 255, 0.82); }
+@media (max-width: 699px) { .longevo { grid-template-columns: 1fr; } }
+
+.decenni { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 10px; max-width: 760px; }
+.decenni li { display: grid; grid-template-columns: 82px minmax(0, 1fr) 36px; align-items: center; gap: 14px; }
+.decenni__anno { font-size: 13px; color: var(--muted); }
+.decenni__barra { display: block; height: 22px; border-radius: 3px; background: var(--azzurro); min-width: 4px; }
+.decenni__n { font-size: 14px; font-weight: 700; }
+
+.primatisti { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 10px; }
+.primatisti button { display: flex; gap: 16px; align-items: flex-start; width: 100%; text-align: left; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 18px; cursor: pointer; font: inherit; color: var(--ink); transition: border-color 0.15s; }
+.primatisti button:hover { border-color: var(--azzurro); }
+.primatisti__n { flex: 0 0 auto; font-size: 34px; font-weight: 700; line-height: 1; color: var(--azzurro); }
+.primatisti__nome { display: block; font-weight: 800; text-transform: uppercase; letter-spacing: -0.01em; font-size: 18px; }
+.primatisti__gare { display: block; margin-top: 4px; font-size: 14px; line-height: 1.45; color: var(--muted); }
+
+.record-filtri { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.record-chip { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 14px; }
+.record-chip .chip { cursor: pointer; font: inherit; font-size: 13px; }
+.record-chip__sep { width: 1px; height: 24px; background: var(--line); margin: 0 6px; }
+.record-conta { display: flex; gap: 16px; align-items: baseline; margin: 22px 0 6px; font-size: 14px; color: var(--muted); }
+.link-btn { background: none; border: 0; padding: 0; font: inherit; color: var(--blue); text-decoration: underline; text-underline-offset: 0.18em; cursor: pointer; }
+.record-tab { margin-top: 8px; }
+.record-riga { flex-wrap: nowrap !important; padding: 16px 4px !important; font-size: 16px; }
+.record-riga__cat { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+.record-riga__nato { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+@media (max-width: 599px) { .record-riga { font-size: 14px; gap: 10px !important; } .record-tab .thead { gap: 10px; } }
+
+/* ---------- Pagina Società ---------- */
+.valori { background: var(--azzurro-deep); color: var(--paper); border-radius: 8px; padding: clamp(28px, 5vw, 60px); }
+.valori__titolo { margin: 0; font-size: 15px; font-weight: 600; color: var(--blue-light); }
+.valori ul { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: clamp(22px, 3vw, 40px); }
+.valori li { border-top: 2px solid rgba(255, 255, 255, 0.3); padding-top: 18px; }
+.valori h3 { margin: 0; font-weight: 800; text-transform: uppercase; letter-spacing: -0.03em; font-size: clamp(24px, 2.3vw, 32px); line-height: 1; overflow-wrap: anywhere; }
+.valori p { margin: 12px 0 0; font-size: 16px; line-height: 1.55; color: rgba(255, 255, 255, 0.85); }
+
+.tappe { list-style: none; margin: 34px 0 0; padding: 0; max-width: 900px; }
+.tappe li { display: grid; grid-template-columns: clamp(110px, 16vw, 170px) minmax(0, 1fr); gap: clamp(16px, 3vw, 40px); padding: 22px 0; border-bottom: 1px solid var(--line-soft); position: relative; }
+.tappe__quando { font-size: clamp(15px, 1.6vw, 19px); font-weight: 700; color: var(--blue); padding-top: 4px; }
+.tappe h3 { margin: 0; font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; font-size: clamp(20px, 2.2vw, 28px); line-height: 1.05; }
+.tappe p { margin: 8px 0 0; font-size: clamp(16px, 1.5vw, 18px); line-height: 1.6; color: rgba(20, 22, 26, 0.78); max-width: 62ch; }
+@media (max-width: 599px) { .tappe li { grid-template-columns: 1fr; gap: 6px; } }
+
+.anime { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; margin-top: 28px; }
+.anime__item { background: #fff; border-radius: 8px; border-top: 4px solid var(--azzurro); padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+.anime__item h3 { margin: 0; font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; font-size: 22px; }
+.anime__item p { margin: 0; font-size: 16px; line-height: 1.55; color: rgba(20, 22, 26, 0.78); flex: 1; }
+.anime__item a { font-weight: 700; font-size: 15px; text-decoration: underline; text-underline-offset: 0.18em; }
+
+.record-invito { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(18px, 3vw, 40px); background: var(--azzurro-deep); color: var(--paper); border-radius: 8px; padding: clamp(24px, 4vw, 44px); text-decoration: none; }
+.record-invito, .record-invito:hover { color: var(--paper); }
+.record-invito__num { font-weight: 800; font-size: clamp(64px, 9vw, 120px); letter-spacing: -0.05em; line-height: 0.85; color: var(--blue-light); }
+.record-invito > span:nth-child(2) { flex: 1 1 280px; }
+.record-invito__titolo { display: block; font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; font-size: clamp(24px, 3vw, 36px); }
+.record-invito__testo { display: block; margin-top: 8px; font-size: 16px; color: rgba(255, 255, 255, 0.85); }

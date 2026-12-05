@@ -20,13 +20,14 @@ Font: Onest (testi e titoli, maiuscoli e molto pesanti), Space Mono (tempi, nume
 Le sei corsie verticali di sfondo del design originale sono state tolte su richiesta della società (novembre 2026).
 
 ## Struttura
-- `app/(sito)/` pagine pubbliche: home, societa, corsi, corsi/orari, risultati, risultati/[slug], gallery, contatti, regolamento, privacy
+- `app/(sito)/` pagine pubbliche: home, societa, corsi, corsi/orari, record, risultati, risultati/[slug], gallery, contatti, regolamento, privacy
 - `app/admin/` + `components/admin/` area riservata (porting del pannello "Blog CMS" di Claude Design)
 - `app/azioni.ts` server actions: modulo contatti (tabella `messaggi`, più avviso email via Resend se c'è
   `RESEND_API_KEY`) e newsletter (tabella `newsletter`); in `/admin` → Messaggi si leggono entrambi
 - `lib/supabase.ts` client, tipi, `slugify`, `normalizzaSlug`, `CATEGORIE`
 - `lib/contenuti.ts` letture lato server per le pagine pubbliche
 - `lib/corsi.ts` gruppi, tecnici e orari della stagione (pagina `/corsi/orari`); `lib/link.ts` modulo iscrizione, PDF regolamento, Facebook
+- `lib/record.ts` record sociali (da `data/record.json`), titoli e statistiche per `/record`; la ricerca è in `components/RecordEsplora.tsx`
 - `lib/admin.ts` operazioni dell'area riservata (solo browser)
 - `data/articoli.json` 648 articoli dall'export WordPress (2005 – 30 novembre 2026); `data/record.json` record sociali
 - `public/foto/` foto della società (dalla selezione `gallery-atletica`, solo atleti maggiorenni o ragazzi grandi), ognuna a 1600px e a 800px (`-800.jpg`), gestite da `lib/foto.ts`
@@ -50,6 +51,7 @@ Le sei corsie verticali di sfondo del design originale sono state tolte su richi
   (dove serve un h2 solo per i lettori di schermo si usa `sr-only`).
 - Prestazioni: video in `public/assets` compressi (home 1,4 MB, con `hero-poster.jpg` precaricato); foto, video e documenti
   in cache una settimana (`next.config.ts`). Ogni pagina ha `alternates.canonical`; l'immagine di condivisione è `app/opengraph-image.jpg`.
+- Design: per pagine nuove seguire la skill `frontend-design` (numerazioni solo per vere sequenze, una sola cosa forte per pagina).
 - Attenzione: scrivendo `\u0300-\u036f` in un file, alcuni strumenti lo convertono in caratteri reali invisibili. Controllare dopo.
 
 ## Variabili d'ambiente
