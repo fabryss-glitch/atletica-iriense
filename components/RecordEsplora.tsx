@@ -63,11 +63,11 @@ export default function RecordEsplora({
           <div className="rule-top">
             <h2 className="title-lg">Tutti i record</h2>
 
-            <div className="record-filtri">
-              <label className="field" style={{ flex: '1 1 min(100%,320px)' }}>
+            <div className="filtri">
+              <label className="filtri__cerca">
                 <span className="sr-only">Cerca un atleta, una gara o un anno</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
                 <input
-                  className="input"
                   type="search"
                   value={testo}
                   onChange={(e) => {
@@ -77,28 +77,41 @@ export default function RecordEsplora({
                   placeholder="Cerca un atleta, una gara o un anno"
                 />
               </label>
-              <label className="field">
-                <span className="sr-only">Ordina</span>
-                <select className="input" value={ordine} onChange={(e) => setOrdine(e.target.value as Ordine)}>
-                  <option value="categoria">Per categoria</option>
-                  <option value="vecchi">Dal più vecchio</option>
-                  <option value="recenti">Dal più recente</option>
-                </select>
-              </label>
-            </div>
 
-            <div className="record-chip" role="group" aria-label="Settore">
-              {([['', 'Tutti'], ['F', 'Femminile'], ['M', 'Maschile']] as const).map(([v, l]) => (
-                <button key={l} type="button" className={`chip${settore === v ? ' chip--on' : ''}`} aria-pressed={settore === v} onClick={() => { setSettore(v); setQuanti(PASSO); }}>
-                  {l}
-                </button>
-              ))}
-              <span className="record-chip__sep" aria-hidden="true" />
-              {['', ...fasce].map((f) => (
-                <button key={f || 'tutte'} type="button" className={`chip${fascia === f ? ' chip--on' : ''}`} aria-pressed={fascia === f} onClick={() => { setFascia(f); setQuanti(PASSO); }}>
-                  {f || 'Ogni età'}
-                </button>
-              ))}
+              <div className="filtri__righe">
+                <div className="filtri__gruppo">
+                  <span className="filtri__etichetta" id="f-settore">Settore</span>
+                  <div className="segmenti" role="group" aria-labelledby="f-settore">
+                    {([['', 'Tutti'], ['F', 'Femminile'], ['M', 'Maschile']] as const).map(([v, l]) => (
+                      <button key={l} type="button" aria-pressed={settore === v} onClick={() => { setSettore(v); setQuanti(PASSO); }}>
+                        {l}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="filtri__gruppo">
+                  <span className="filtri__etichetta" id="f-eta">Età</span>
+                  <div className="pillole" role="group" aria-labelledby="f-eta">
+                    {['', ...fasce].map((f) => (
+                      <button key={f || 'tutte'} type="button" aria-pressed={fascia === f} onClick={() => { setFascia(f); setQuanti(PASSO); }}>
+                        {f || 'Tutte'}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="filtri__gruppo">
+                  <span className="filtri__etichetta" id="f-ordine">Ordine</span>
+                  <div className="segmenti" role="group" aria-labelledby="f-ordine">
+                    {([['categoria', 'Categoria'], ['vecchi', 'Più vecchi'], ['recenti', 'Più recenti']] as const).map(([v, l]) => (
+                      <button key={v} type="button" aria-pressed={ordine === v} onClick={() => setOrdine(v)}>
+                        {l}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
             </div>
 
             <p className="record-conta" aria-live="polite">

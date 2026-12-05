@@ -614,10 +614,6 @@ textarea.input { resize: vertical; line-height: 1.55; }
 
 
 
-.record-filtri { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
-.record-chip { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 14px; }
-.record-chip .chip { cursor: pointer; font: inherit; font-size: 13px; }
-.record-chip__sep { width: 1px; height: 24px; background: var(--line); margin: 0 6px; }
 .record-conta { display: flex; gap: 16px; align-items: baseline; margin: 22px 0 6px; font-size: 14px; color: var(--muted); }
 .link-btn { background: none; border: 0; padding: 0; font: inherit; color: var(--blue); text-decoration: underline; text-underline-offset: 0.18em; cursor: pointer; }
 .record-tab { margin-top: 8px; }
@@ -852,3 +848,38 @@ a.fb:hover > .fb__img { transform: translate3d(0, var(--py, 0), 0) scale(1.2); }
 .tl__foto::after { background: linear-gradient(160deg, rgba(36, 99, 180, 0.08) 0%, rgba(22, 63, 120, 0.35) 100%); }
 .tl__foto img { filter: grayscale(1) contrast(1.05) brightness(1.05); }
 @media (max-width: 699px) { .fb::before { background: linear-gradient(to top, rgba(14, 42, 84, 0.88) 0%, rgba(14, 42, 84, 0.55) 45%, rgba(22, 63, 120, 0.12) 100%); } }
+
+/* ---------- Filtri dei record ---------- */
+.filtri { margin-top: 26px; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: clamp(14px, 2vw, 20px); display: grid; gap: 16px; }
+.filtri__cerca { display: flex; align-items: center; gap: 10px; background: var(--paper); border: 1px solid transparent; border-radius: 999px; padding: 0 18px; transition: border-color 0.2s, background 0.2s; }
+.filtri__cerca:focus-within { border-color: var(--azzurro); background: #fff; }
+.filtri__cerca svg { width: 20px; height: 20px; flex: 0 0 auto; fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; }
+.filtri__cerca input { flex: 1; min-width: 0; border: 0; background: none; outline: none; font-size: 16px; padding: 14px 0; }
+.filtri__righe { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: flex-end; }
+.filtri__gruppo { display: grid; gap: 8px; }
+.filtri__etichetta { font-size: 13px; font-weight: 600; color: var(--muted); }
+.segmenti { display: inline-flex; background: var(--paper); border-radius: 999px; padding: 4px; gap: 2px; }
+.segmenti button, .pillole button { border: 0; background: none; font: inherit; font-size: 14px; font-weight: 600; color: var(--ink); padding: 8px 16px; border-radius: 999px; cursor: pointer; white-space: nowrap; transition: background 0.2s, color 0.2s, box-shadow 0.2s; }
+.segmenti button:hover { background: rgba(36, 99, 180, 0.08); }
+.segmenti button[aria-pressed='true'] { background: #fff; color: var(--azzurro-deep); box-shadow: 0 1px 2px rgba(20, 22, 26, 0.08), 0 2px 8px rgba(20, 22, 26, 0.06); }
+.pillole { display: flex; flex-wrap: wrap; gap: 6px; }
+.pillole button { border: 1px solid var(--line); background: #fff; }
+.pillole button:hover { border-color: var(--azzurro); color: var(--azzurro-deep); }
+.pillole button[aria-pressed='true'] { background: var(--azzurro); border-color: var(--azzurro); color: #fff; }
+.segmenti button:focus-visible, .pillole button:focus-visible { outline: 2px solid var(--azzurro); outline-offset: 2px; }
+@media (max-width: 599px) {
+  .filtri__righe { display: grid; }
+  .segmenti { display: flex; overflow-x: auto; }
+  .segmenti button { flex: 1 0 auto; padding: 8px 12px; }
+}
+
+/* fasce blu (cta-band) con il gradiente che si muove piano */
+.cta-band { background: linear-gradient(120deg, #163f78, #2463b4, #2a6cc0, #1d4f94, #163f78); background-size: 300% 300%; animation: gradiente 14s ease-in-out infinite; }
+@keyframes gradiente { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+@media (prefers-reduced-motion: reduce) { .cta-band { animation: none; } }
+
+/* le frecce dei menu a tendina non stanno attaccate al bordo */
+select.input, .select-wrap select { appearance: none; -webkit-appearance: none; padding-right: 44px; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2314161a' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 16px center; background-size: 12px 8px; }
+.select-wrap select { background-image: none; }
