@@ -883,3 +883,21 @@ select.input, .select-wrap select { appearance: none; -webkit-appearance: none; 
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2314161a' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat; background-position: right 16px center; background-size: 12px 8px; }
 .select-wrap select { background-image: none; }
+
+/* scorrimento morbido verso le ancore (indice laterale) */
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+/* indice: una sola barretta che scorre fino alla voce attiva */
+.indice ol { position: relative; }
+.indice a::before { display: none; }
+.indice ol::before { content: ''; position: absolute; left: -2px; top: 0; width: 2px; height: var(--h, 0); background: var(--azzurro); transform: translateY(var(--y, 0)); transition: transform 0.45s cubic-bezier(0.65, 0, 0.25, 1), height 0.45s cubic-bezier(0.65, 0, 0.25, 1); }
+@media (max-width: 999px) { .indice ol::before { display: none; } }
+
+/* timeline bloccata durante lo scorrimento (solo schermi grandi) */
+.tl-corsa { position: relative; margin-top: clamp(20px, 3vw, 30px); }
+.tl--ferma { position: sticky; top: 96px; margin-top: 0; height: calc(100vh - 116px); display: flex; flex-direction: column; justify-content: center; gap: clamp(18px, 3vh, 34px); }
+.tl--ferma .tl__scena { min-height: 0; }
+.tl--ferma .tl__foto { aspect-ratio: auto; height: min(52vh, 440px); }
+.tl--ferma .tl__comandi { margin-top: 0; }
+.tl--ferma .tl__linea::after { transition: width 0.12s linear; }
+.tl__foto.tl__foto--colore img { filter: none; }

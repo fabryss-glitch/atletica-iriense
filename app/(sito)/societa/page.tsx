@@ -61,7 +61,8 @@ const TAPPE: Array<Omit<Tappa, 'foto'> & { da: number }> = [
     da: 1895,
     quando: '1895',
     titolo: 'La Ginnastica Iriense',
-    testo: "Nasce la Società Ginnastica Iriense. L'atletica leggera ne è una sezione fin dai primi anni del Novecento.",
+    testo:
+      "A Voghera nasce la Società Ginnastica Iriense. Nei primi anni del Novecento al suo interno prende vita una sezione di atletica leggera: le prime corse, i primi salti, le prime gare tra le città della provincia.",
   },
   {
     da: 1930,
@@ -74,7 +75,8 @@ const TAPPE: Array<Omit<Tappa, 'foto'> & { da: number }> = [
     da: 1955,
     quando: '1955',
     titolo: "Nasce l'Atletica Iriense",
-    testo: "Comincia l'attività federale ufficiale: è la società come la conosciamo oggi.",
+    testo:
+      "Comincia l'attività federale ufficiale con la FIDAL. La sezione diventa una società vera e propria, con i suoi colori bianco-azzurri e i suoi tecnici: è l'Atletica Iriense come la conosciamo oggi.",
   },
   {
     da: 1970,
@@ -228,6 +230,10 @@ export default async function SocietaPage() {
 
           <section id="valori" className="soc__sez">
             <h2 className="title-xl">I nostri valori</h2>
+            <p className="soc__intro">
+              Sono le quattro parole che i tecnici ripetono dal primo allenamento dei più piccoli fino agli assoluti. Non sono uno slogan:
+              sono il modo in cui ci si comporta in pista, in gara e negli spogliatoi.
+            </p>
             <ul className="valori3">
               {VALORI.map((v) => (
                 <li key={v.nome} data-anim>
@@ -242,13 +248,17 @@ export default async function SocietaPage() {
 
           <section id="storia" className="soc__sez">
             <h2 className="title-xl">La nostra storia</h2>
-            <p className="soc__intro">Dalla Ginnastica Iriense di fine Ottocento alla squadra di oggi. Usa le frecce o tocca un anno per andare avanti.</p>
+            <p className="soc__intro">Dalla Ginnastica Iriense di fine Ottocento alla squadra di oggi: più di un secolo di sport a Voghera, raccontato in sette tappe. Scorri la pagina o tocca un anno.</p>
             <TimelineStoria tappe={tappe} />
           </section>
 
           <section id="squadra" className="soc__sez">
             <h2 className="title-xl">La squadra</h2>
-            <p className="soc__intro">Oltre 150 atleti in tre gruppi, sulla stessa pista.</p>
+            <p className="soc__intro">
+              Oltre 150 atleti, tre gruppi, una sola pista. I più piccoli imparano giocando, i ragazzi scoprono le specialità, gli
+              assoluti gareggiano in pista, su strada e nei cross, i master continuano a farlo a ogni età. Spesso gli allenatori di oggi
+              sono stati gli atleti di ieri.
+            </p>
             <div className="anime2">
               {ANIME.map((a) => (
                 <Link key={a.nome} href={a.link.href} className="fb anime2__item" data-anim>
@@ -264,6 +274,9 @@ export default async function SocietaPage() {
 
           <section id="staff" className="soc__sez">
             <h2 className="title-lg">Lo staff</h2>
+            <p className="soc__intro">
+              Dietro ogni gara ci sono volontari, dirigenti e tecnici con la qualifica federale, che seguono gli atleti tutto l&apos;anno.
+            </p>
             <div style={{ marginTop: 20, borderTop: '1px solid var(--line)' }}>
               <div className="staff-row"><span>Presidente</span><span>Lorenzo Somenzini</span></div>
               <div className="staff-row"><span>Direzione tecnica</span><span>Barbara Volpini · Federica Strada</span></div>
