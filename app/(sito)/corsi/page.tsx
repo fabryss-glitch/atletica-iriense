@@ -59,15 +59,6 @@ export default function CorsiPage() {
         </div>
       </section>
 
-      <section style={{ padding: 'clamp(16px,3vw,30px) 0' }}>
-        <div className="wrap">
-          <div className="photo" style={{ height: 'clamp(210px,40vw,420px)' }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/foto/partenza-di-gruppo-maschile.jpg" srcSet={srcSetDi("/foto/partenza-di-gruppo-maschile.jpg")} sizes={MISURE.piena} alt="" fetchPriority="high" />
-          </div>
-        </div>
-      </section>
-
       <section style={{ padding: 'clamp(24px,4vw,44px) 0' }}>
         <div className="wrap" style={{ display: 'flex', flexDirection: 'column', gap: 'clamp(14px,2.4vw,22px)' }}>
           <h2 className="sr-only">Corsi per fascia d&apos;età</h2>
