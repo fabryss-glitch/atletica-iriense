@@ -680,6 +680,7 @@ a.fb, a.fb:hover { color: #fff; text-decoration: none; }
 .tl__tappa.is-on .tl__testo { opacity: 1; transform: none; }
 .tl__testo h3 { margin: 0; font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; font-size: clamp(20px, 2vw, 28px); line-height: 1.05; color: var(--azzurro); }
 .tl__testo p { margin: 12px 0 0; font-size: 15px; line-height: 1.6; color: rgba(20, 22, 26, 0.8); }
+.tl__testo .tl__didascalia { margin-top: 14px; font-size: 13px; font-style: italic; color: rgba(20, 22, 26, 0.68); }
 .tl__tappa:not(.is-on) .tl__foto, .tl__tappa:not(.is-on) .tl__anno, .tl__tappa:not(.is-on) .tl__testo { transition-delay: 0s; transition-duration: 0.35s; }
 
 .tl__prossima { position: absolute; right: 0; top: 12%; width: clamp(90px, 11vw, 130px); padding: 0; border: 0; background: none; cursor: pointer; text-align: left; font: inherit; color: var(--muted); animation: tl-entra 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.35s both; }

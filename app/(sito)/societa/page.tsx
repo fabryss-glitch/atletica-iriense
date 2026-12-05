@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { fotoStoriche } from '@/lib/contenuti';
 import { MISURE, srcSetDi } from '@/lib/foto';
 import { FASCE, TUTTI_I_RECORD, fasciaDi, statistiche } from '@/lib/record';
 import { GRUPPI } from '@/lib/corsi';
@@ -56,55 +55,86 @@ function Icona({ nome }: { nome: string }) {
   );
 }
 
-const TAPPE: Array<Omit<Tappa, 'foto'> & { da: number }> = [
+// Le tappe vengono dalla pagina "Storia" del vecchio blog (iriense.wordpress.com/la-storia),
+// come le foto d'epoca con la loro didascalia.
+type TappaStoria = Omit<Tappa, 'foto'> & { foto: string; didascalia?: string };
+
+const TAPPE: TappaStoria[] = [
   {
-    da: 1895,
     quando: '1895',
     titolo: 'La Ginnastica Iriense',
     testo:
-      "A Voghera nasce la Società Ginnastica Iriense. Nei primi anni del Novecento al suo interno prende vita una sezione di atletica leggera: le prime corse, i primi salti, le prime gare tra le città della provincia.",
+      "A Voghera nasce la Società Ginnastica Iriense. Dall'inizio del Novecento al suo interno vive una sezione di atletica leggera: è da qui che parte tutta la nostra storia.",
+    foto: '/foto/corsie-della-pista.jpg',
   },
   {
-    da: 1930,
     quando: '1930',
     titolo: 'I primi talenti',
     testo:
-      'Tra gli anni Trenta e Quaranta: Arnaldi e Dallera negli ostacoli, Discalzo nel giavellotto, Crosignani nel mezzofondo, Silvani nella velocità. Poi due campioni italiani: Alessandro Bettaglio nel triplo, anche in azzurro, e Armando Prassoli nel martello.',
+      'Tra gli anni Trenta e Quaranta: Arnaldi e Dallera negli ostacoli, Discalzo nel giavellotto, Crosignani nel mezzofondo, Silvani nella velocità. Poi due campioni italiani: Alessandro Bettaglio nel triplo, convocato anche in nazionale, e Armando Prassoli nel martello.',
+    foto: '/foto/sprint-lanciato-femminile.jpg',
   },
   {
-    da: 1955,
     quando: '1955',
-    titolo: "Nasce l'Atletica Iriense",
+    titolo: "Nasce l'attività federale",
     testo:
-      "Comincia l'attività federale ufficiale con la FIDAL. La sezione diventa una società vera e propria, con i suoi colori bianco-azzurri e i suoi tecnici: è l'Atletica Iriense come la conosciamo oggi.",
+      "Con Lavezzari alla presidenza della Libertas Iriense comincia l'attività ufficiale con la federazione. Si mette subito in luce Romano Tarditi nel mezzofondo: il suo 3000 siepi del 1959 è ancora record sociale. Dal 1956 il presidente è il dottor Angelo Terziani, dal 1966 Lucio Umberto Vicini.",
+    foto: '/foto/storia-campestre-cavalleggeri.jpg',
+    didascalia: 'Corsa campestre alla Caserma dei Cavalleggeri',
   },
   {
-    da: 1970,
     quando: '1970',
-    titolo: 'Il Campo Giovani',
+    titolo: 'La pista del Campo Giovani',
     testo:
-      "Negli anni Settanta arriva la nuova pista e una lunga stagione di successi: l'ostacolista Luigi Scevola, il velocista Italo Chiesa, il discobolo Carlo Prassoli, la 4×100 ai vertici nazionali. Nel 1972 nasce la sezione femminile.",
+      "Con la nuova pista e il professor Franco Bissa l'Iriense arriva ai vertici nazionali: Luigi Scevola terzo ai Campionati Italiani negli ostacoli, Italo Chiesa terzo sugli 80 metri ai Giochi della Gioventù, la 4×100 di Colla, Cangialosi, Quarleri e Chiesa.",
+    foto: '/foto/storia-inaugurazione-campo-giovani.jpg',
+    didascalia: "L'inaugurazione del Campo Giovani",
   },
   {
-    da: 1990,
+    quando: '1972',
+    titolo: 'Arrivano le ragazze',
+    testo:
+      "Nasce la sezione femminile, l'Iriense Zonca, presieduta da Maffeo Zonca. Le prime medaglie arrivano con la mezzofondista Barbara Barbieri e le velociste Scaranari e Girotto.",
+    foto: '/foto/storia-regionali-cadetti-1973.jpg',
+    didascalia: 'Campionati regionali Cadetti, 1973',
+  },
+  {
+    quando: '1980',
+    titolo: 'Velocità, ostacoli e salti',
+    testo:
+      "Con i professori Franco Zambianchi e Italo Chiesa crescono i velocisti Pertusi, Morini, Scarabelli e Monica Vallerin, gli ostacolisti Lucio Barbieri, Bisterzo e Domenichella, le saltatrici Legora, Cremonte e Saviotti. Al Campo Giovani si gareggia per il Trofeo Prassoli dei lanci e in città passa il Criterium Mondiale di Marcia.",
+    foto: '/foto/storia-vallerin-100m.jpg',
+    didascalia: 'Monica Vallerin sui 100 metri',
+  },
+  {
     quando: '1990',
+    titolo: 'Lanci, mezzofondo e amatori',
+    testo:
+      'Alessandro Bonetti conquista il bronzo ai Campionati Italiani Allievi, insieme a lui Bottiglioni, Sturla, Ghisiglieri e i mezzofondisti Carlini, Moro, i fratelli Bianchi e Benenti, le sorelle Brizzi. Cresce il gruppo amatori dei "vecchi" iriensini: Lugano, Brega, Samartinaro, Fornaro, Morini.',
+    foto: '/foto/storia-italiani-1995.jpg',
+    didascalia: 'Ai Campionati Italiani del 1995',
+  },
+  {
+    quando: '2001',
     titolo: 'Il Progetto Giovani',
     testo:
-      "Dagli anni Novanta, con la pista sintetica, l'atletica entra nelle scuole. Oggi i corsi di avviamento contano oltre cento ragazzi, e alcuni sono arrivati ai palcoscenici nazionali.",
+      "Arriva la pista sintetica e l'atletica entra nelle scuole. Dai corsi di avviamento di Italo Chiesa, Barbara Volpini e Federica Strada escono atleti da podio nazionale: Emilian Skipor nell'asta, Andrea Baschiera nel mezzofondo, Micael Rinella nel martello.",
+    foto: '/foto/storia-trofeo-rossi-2001.jpg',
+    didascalia: 'Trofeo Marco Rossi, 2001',
   },
   {
-    da: 2012,
     quando: '2012',
-    titolo: 'Run for Parkinson',
+    titolo: 'Una nuova generazione',
     testo:
-      "Si aggiunge alle gare che la società organizza da sempre: Campionati Italiani giovanili e amatori, Trofeo Prassoli dei lanci, Criterium Mondiale di Marcia, Vivicittà.",
+      'Dal 2010 rinascono i settori giovanile e assoluto: il marciatore Lorenzo Risetti e la 4×100 di Gualco, Censurini, Operato e Orgiu ai Campionati Italiani. Nel 2012 la prima edizione del Run for Parkinson.',
+    foto: '/foto/partenza-dei-master.jpg',
   },
   {
-    da: 2026,
     quando: 'Oggi',
     titolo: "Settant'anni",
     testo:
-      'Oltre 150 atleti di ogni età. Ogni cinque anni festeggiamo con la staffetta 100×1000: cento chilometri passati di mano in mano, dalle giovani leve alle vecchie glorie.',
+      "Oltre 150 atleti di ogni età. Nel 2025 abbiamo festeggiato i settant'anni con l'undicesima staffetta 100×1000, nata nel 1975: cento chilometri passati di mano in mano, dalle giovani leve alle vecchie glorie.",
+    foto: '/foto/la-squadra-maschile.jpg',
   },
 ];
 
@@ -130,30 +160,17 @@ const ANIME = [
 ];
 
 export default async function SocietaPage() {
-  const storiche = await fotoStoriche(5);
   const rec = statistiche(2026);
   const perFascia = FASCE.map((fascia) => ({ fascia, n: TUTTI_I_RECORD.filter((r) => fasciaDi(r.cat) === fascia).length }));
 
-  // ogni tappa ha una foto: in bianco e nero con il blu sopra, a colori solo "Oggi".
-  // Per il periodo del Progetto Giovani si usa la foto d'archivio più vecchia, se c'è.
-  const FOTO: Record<string, string> = {
-    '1895': '/foto/corsie-della-pista.jpg',
-    '1930': '/foto/sprint-lanciato-femminile.jpg',
-    '1955': '/foto/partenza-di-gruppo-maschile.jpg',
-    '1970': '/foto/via-alla-batteria-100m.jpg',
-    '1990': storiche[0]?.src ?? '/foto/spinta-sul-blocco.jpg',
-    '2012': '/foto/partenza-dei-master.jpg',
-    Oggi: '/foto/la-squadra-maschile.jpg',
-  };
-  const tappe: Tappa[] = TAPPE.map((t) => {
-    const src = FOTO[t.quando] ?? '/foto/corsie-della-pista.jpg';
-    return {
-      quando: t.quando,
-      titolo: t.titolo,
-      testo: t.testo,
-      foto: { src, srcSet: srcSetDi(src, 1200), alt: '', colore: t.quando === 'Oggi' },
-    };
-  });
+  // le foto d'epoca restano com'erano; quelle di oggi usate come sfondo vanno in bianco e nero
+  const tappe: Tappa[] = TAPPE.map((t) => ({
+    quando: t.quando,
+    titolo: t.titolo,
+    testo: t.testo,
+    didascalia: t.didascalia,
+    foto: { src: t.foto, srcSet: srcSetDi(t.foto, 1200), alt: t.didascalia ?? '', colore: Boolean(t.didascalia) || t.quando === 'Oggi' },
+  }));
 
   return (
     <main>

@@ -6,6 +6,7 @@ export type Tappa = {
   quando: string;
   titolo: string;
   testo: string;
+  didascalia?: string;
   foto: { src: string; srcSet?: string; alt: string; colore?: boolean };
 };
 
@@ -98,7 +99,9 @@ export default function TimelineStoria({ tappe }: { tappe: Tappa[] }) {
     const ol = linea.current;
     const el = ol?.querySelector<HTMLElement>('[aria-current="step"]');
     if (!ol || !el) return;
-    const sinistra = el.offsetLeft - (ol.clientWidth - el.offsetWidth) / 2;
+    const r = el.getBoundingClientRect();
+    const o = ol.getBoundingClientRect();
+    const sinistra = ol.scrollLeft + (r.left - o.left) - (o.width - r.width) / 2;
     ol.scrollTo({ left: Math.max(0, sinistra), behavior: 'smooth' });
   }, [i, ferma]);
 
@@ -151,6 +154,7 @@ export default function TimelineStoria({ tappe }: { tappe: Tappa[] }) {
                   {t.titolo}
                 </h3>
                 <p>{t.testo}</p>
+                {t.didascalia && <p className="tl__didascalia">Foto d&apos;archivio: {t.didascalia}</p>}
               </div>
             </article>
           ))}
