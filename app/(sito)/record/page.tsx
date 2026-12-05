@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import RecordEsplora, { type RigaRecord } from '@/components/RecordEsplora';
-import { MISURE, srcSetDi } from '@/lib/foto';
 import { FASCE, TITOLI, TUTTI_I_RECORD, categoriaLeggibile, fasciaDi, nomeLeggibile, statistiche } from '@/lib/record';
 
 export const metadata: Metadata = {
@@ -28,11 +27,10 @@ export default function RecordPage() {
   }));
 
 
-  const l = s.longevo;
 
   return (
     <main>
-      <section className="page-head">
+      <section className="page-head" style={{ paddingBottom: 0 }}>
         <div className="wrap">
           <div className="eyebrow">Record sociali</div>
           <h1 className="display" style={{ fontSize: 'clamp(46px,9vw,130px)' }}>
@@ -46,32 +44,6 @@ export default function RecordPage() {
           </p>
         </div>
       </section>
-
-      {l && (
-        <section style={{ padding: 'clamp(16px,3vw,30px) 0' }}>
-          <div className="wrap">
-            <div className="fb tabellone">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="fb__img" src="/foto/partenza-di-gruppo-maschile.jpg" srcSet={srcSetDi('/foto/partenza-di-gruppo-maschile.jpg')} sizes={MISURE.piena} alt="" fetchPriority="high" decoding="async" />
-              <h2 className="tabellone__titolo">Il record più longevo</h2>
-              <div className="tabellone__riga">
-                <span className="tabellone__tempo mono">{l.perf}</span>
-                <span className="tabellone__anni">
-                  <b>{s.anniLongevo}</b> anni
-                  <br />
-                  imbattuto
-                </span>
-              </div>
-              <p className="tabellone__chi">
-                {nomeLeggibile(l.atleta)}, {l.spec.toLowerCase()} {categoriaLeggibile(l.cat).toLowerCase()}, {l.anno}.
-              </p>
-              <p className="tabellone__recenti">
-                Il più recente cade nel {s.annoRecenti}: quell&apos;anno ne sono stati battuti {s.recenti.length}.
-              </p>
-            </div>
-          </div>
-        </section>
-      )}
 
       <RecordEsplora righe={righe} fasce={FASCE} />
 

@@ -94,8 +94,12 @@ export default function TimelineStoria({ tappe }: { tappe: Tappa[] }) {
   const linea = useRef<HTMLOListElement>(null);
   useEffect(() => {
     if (ferma) return;
-    const el = linea.current?.querySelector<HTMLElement>('[aria-current="step"]');
-    el?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+    // si sposta solo la linea, in orizzontale: scrollIntoView farebbe scorrere anche la pagina fino alla storia
+    const ol = linea.current;
+    const el = ol?.querySelector<HTMLElement>('[aria-current="step"]');
+    if (!ol || !el) return;
+    const sinistra = el.offsetLeft - (ol.clientWidth - el.offsetWidth) / 2;
+    ol.scrollTo({ left: Math.max(0, sinistra), behavior: 'smooth' });
   }, [i, ferma]);
 
   const prossima = tappe[i + 1];

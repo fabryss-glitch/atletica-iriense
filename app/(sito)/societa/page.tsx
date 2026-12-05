@@ -182,15 +182,12 @@ export default async function SocietaPage() {
             />
             <div className="numeri3">
               <div className="numeri3__scheda numeri3__scheda--scura" data-anim>
-                <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" className="numeri3__icona">
-                  <g fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><ellipse cx="16" cy="16" rx="13" ry="8" /><ellipse cx="16" cy="16" rx="8" ry="3.5" /><path d="M16 8v-4" /></g>
+                <svg viewBox="0 0 32 32" width="38" height="38" aria-hidden="true" className="numeri3__icona">
+                  <g fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><circle cx="19.5" cy="5.5" r="2.5" /><path d="M8 13.5l4.5-4 5 1.5 3 4.5 4 1" /><path d="M17.5 11l-3.5 7 4.5 3.5-1.5 6.5" /><path d="M14 18l-3 4.5H5" /></g>
                 </svg>
                 <p className="numeri3__frase">
                   <span>Una pista di atletica completa</span> al Campo Giovani di Voghera, <span>con velocità, salti e lanci</span> per ogni età.
                 </p>
-                <span className="numeri3__nota">
-                  <span className="numeri3__interruttore" aria-hidden="true" /> Via Luigi Barbieri 182
-                </span>
               </div>
 
               <Link href="/corsi" className="numeri3__scheda numeri3__foto" data-anim>

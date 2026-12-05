@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { MODULO_ISCRIZIONE } from '@/lib/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
@@ -49,7 +50,7 @@ export default function Header() {
               {v.label}
             </Link>
           ))}
-          <Link href="/corsi" className="nav__cta">Iscriviti</Link>
+          <a href={MODULO_ISCRIZIONE} className="nav__cta" target="_blank" rel="noopener noreferrer">Iscriviti<span className="sr-only"> (modulo, si apre in una nuova scheda)</span></a>
           <Link href="/admin" className="account" aria-label="Area riservata">
             <IconaAccount />
             <span className="account__tip">Area riservata</span>
@@ -73,7 +74,7 @@ export default function Header() {
             {v.label}
           </Link>
         ))}
-        <Link href="/corsi" className="nav__cta">Iscriviti</Link>
+        <a href={MODULO_ISCRIZIONE} className="nav__cta" target="_blank" rel="noopener noreferrer">Iscriviti<span className="sr-only"> (modulo, si apre in una nuova scheda)</span></a>
         <Link href="/admin" className="mobile-nav__account">
           <IconaAccount size={18} />
           Area riservata

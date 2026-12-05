@@ -58,10 +58,10 @@ export default function RecordEsplora({
 
   return (
     <>
-      <section id="cerca" style={{ padding: 'clamp(30px,5vw,60px) 0', scrollMarginTop: 80 }}>
+      <section id="cerca" style={{ padding: 'clamp(20px,3vw,32px) 0 clamp(30px,5vw,60px)', scrollMarginTop: 80 }}>
         <div className="wrap">
-          <div className="rule-top">
-            <h2 className="title-lg">Tutti i record</h2>
+          <div>
+            <h2 className="sr-only">Cerca nei record</h2>
 
             <div className="filtri">
               <label className="filtri__cerca">
