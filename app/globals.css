@@ -935,8 +935,8 @@ select.input, .select-wrap select { appearance: none; -webkit-appearance: none; 
 /* Video dell'hero: niente tasto play di sistema se il telefono blocca l'avvio automatico */
 .hero video::-webkit-media-controls, .hero video::-webkit-media-controls-start-playback-button, .hero video::-webkit-media-controls-overlay-play-button { display: none !important; -webkit-appearance: none; }
 
-/* Su telefono i bottoni delle bande blu occupano tutta la larghezza */
+/* Su telefono i bottoni del sito pubblico occupano tutta la larghezza (non nell'area riservata) */
 @media (max-width: 599px) {
   .cta-band > div:last-child { width: 100%; flex-direction: column; }
-  .cta-band .btn { width: 100%; justify-content: center; text-align: center; }
+  .page-body main .btn { width: 100%; justify-content: center; text-align: center; }
 }
