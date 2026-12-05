@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import RecordEsplora, { type RigaRecord } from '@/components/RecordEsplora';
+import { MISURE, srcSetDi } from '@/lib/foto';
 import { FASCE, TITOLI, TUTTI_I_RECORD, categoriaLeggibile, fasciaDi, nomeLeggibile, statistiche } from '@/lib/record';
 
 export const metadata: Metadata = {
@@ -56,45 +57,44 @@ export default function RecordPage() {
       {l && (
         <section style={{ padding: 'clamp(16px,3vw,30px) 0' }}>
           <div className="wrap">
-            <div className="longevo">
-              <div className="longevo__anni">
-                <span className="longevo__num">{s.anniLongevo}</span>
-                <span className="longevo__unita">anni</span>
+            <div className="fb tabellone">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="fb__img" src="/foto/partenza-di-gruppo-maschile.jpg" srcSet={srcSetDi('/foto/partenza-di-gruppo-maschile.jpg')} sizes={MISURE.piena} alt="" fetchPriority="high" decoding="async" />
+              <h2 className="tabellone__titolo">Il record più longevo</h2>
+              <div className="tabellone__riga">
+                <span className="tabellone__tempo mono">{l.perf}</span>
+                <span className="tabellone__anni">
+                  <b>{s.anniLongevo}</b> anni
+                  <br />
+                  imbattuto
+                </span>
               </div>
-              <div className="longevo__testo">
-                <h2>Il record più longevo</h2>
-                <p>
-                  {l.spec}, {categoriaLeggibile(l.cat).toLowerCase()}: <b className="mono">{l.perf}</b> di {nomeLeggibile(l.atleta)}, nel {l.anno}.
-                  Da allora nessuno l&apos;ha più battuto.
-                </p>
-                <p className="longevo__recenti">
-                  Nel {s.annoRecenti} ne sono caduti {s.recenti.length}: li hanno firmati{' '}
-                  {[...new Set(s.recenti.filter((r) => !r.staffetta).map((r) => nomeLeggibile(r.atleta)))].join(', ')}
-                  {s.recenti.some((r) => r.staffetta) ? ' e una staffetta' : ''}.
-                </p>
-              </div>
+              <p className="tabellone__chi">
+                {nomeLeggibile(l.atleta)}, {l.spec.toLowerCase()} {categoriaLeggibile(l.cat).toLowerCase()}, {l.anno}.
+              </p>
+              <p className="tabellone__recenti">
+                Il più recente cade nel {s.annoRecenti}: quell&apos;anno ne sono stati battuti {s.recenti.length}.
+              </p>
             </div>
           </div>
         </section>
       )}
 
-      <section style={{ padding: 'clamp(30px,5vw,60px) 0 0' }}>
+      <section style={{ padding: 'clamp(40px,6vw,70px) 0 0' }}>
         <div className="wrap">
-          <div className="rule-top">
-            <h2 className="title-lg">Quando sono nati</h2>
-            <p style={{ margin: '14px 0 0', fontSize: 17, color: 'var(--muted)', maxWidth: 620 }}>
-              In quale decennio sono stati stabiliti i record ancora imbattuti. I record degli anni &apos;{String(decennioTop).slice(2)} sono i più numerosi: ancora oggi i più difficili da battere.
-            </p>
-            <ul className="decenni" aria-label="Record imbattuti per decennio">
-              {s.decenni.map((d) => (
-                <li key={d.decennio}>
-                  <span className="decenni__anno mono">anni &apos;{String(d.decennio).slice(2)}</span>
-                  <span className="decenni__barra" style={{ width: `${(d.n / massimo) * 100}%` }} />
-                  <span className="decenni__n mono">{d.n}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <h2 className="title-lg">Record per decennio</h2>
+          <p style={{ margin: '14px 0 0', fontSize: 17, color: 'var(--muted)', maxWidth: 620 }}>
+            Quando sono stati stabiliti i record ancora imbattuti. Quelli degli anni &apos;{String(decennioTop).slice(2)} sono i più numerosi.
+          </p>
+          <ol className="colonne" aria-label="Record imbattuti per decennio">
+            {s.decenni.map((d) => (
+              <li key={d.decennio} style={{ ['--h' as string]: `${(d.n / massimo) * 100}%` }} className={d.decennio === decennioTop ? 'is-top' : undefined}>
+                <span className="colonne__n mono">{d.n}</span>
+                <span className="colonne__barra" aria-hidden="true" />
+                <span className="colonne__anno">&apos;{String(d.decennio).slice(2)}</span>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 

@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { fotoStoriche } from '@/lib/contenuti';
 import { MISURE, srcSetDi } from '@/lib/foto';
 import { statistiche } from '@/lib/record';
+import IndiceLaterale from '@/components/IndiceLaterale';
+import TimelineStoria, { type Tappa } from '@/components/TimelineStoria';
 
 export const revalidate = 3600;
 
@@ -17,6 +19,8 @@ const ANCORE = [
   { id: 'valori', label: 'Valori' },
   { id: 'storia', label: 'Storia' },
   { id: 'squadra', label: 'La squadra' },
+  { id: 'staff', label: 'Staff' },
+  { id: 'primati', label: 'Record' },
 ];
 
 const VALORI = [
@@ -26,42 +30,49 @@ const VALORI = [
   { nome: 'Divertimento', testo: 'Al campo si viene prima di tutto perché correre, saltare e lanciare è bello.' },
 ];
 
-const TAPPE = [
+const TAPPE: Array<Tappa & { da: number }> = [
   {
+    da: 1895,
     quando: '1895',
     titolo: 'La Ginnastica Iriense',
     testo: "Nasce la Società Ginnastica Iriense. L'atletica leggera ne è una sezione fin dai primi anni del Novecento.",
   },
   {
-    quando: "Anni '30 e '40",
+    da: 1930,
+    quando: '1930',
     titolo: 'I primi talenti',
     testo:
-      'Arnaldi e Dallera negli ostacoli, Discalzo nel giavellotto, Crosignani nel mezzofondo, Silvani nella velocità. Poi due campioni italiani: Alessandro Bettaglio nel triplo, anche in azzurro, e Armando Prassoli nel martello.',
+      'Tra gli anni Trenta e Quaranta: Arnaldi e Dallera negli ostacoli, Discalzo nel giavellotto, Crosignani nel mezzofondo, Silvani nella velocità. Poi due campioni italiani: Alessandro Bettaglio nel triplo, anche in azzurro, e Armando Prassoli nel martello.',
   },
   {
+    da: 1955,
     quando: '1955',
     titolo: "Nasce l'Atletica Iriense",
     testo: "Comincia l'attività federale ufficiale: è la società come la conosciamo oggi.",
   },
   {
-    quando: "Anni '70",
+    da: 1970,
+    quando: '1970',
     titolo: 'Il Campo Giovani',
     testo:
-      "Arriva la nuova pista e una lunga stagione di successi: l'ostacolista Luigi Scevola, il velocista Italo Chiesa, il discobolo Carlo Prassoli, la 4×100 ai vertici nazionali. Nel 1972 nasce la sezione femminile.",
+      "Negli anni Settanta arriva la nuova pista e una lunga stagione di successi: l'ostacolista Luigi Scevola, il velocista Italo Chiesa, il discobolo Carlo Prassoli, la 4×100 ai vertici nazionali. Nel 1972 nasce la sezione femminile.",
   },
   {
-    quando: "Anni '90",
+    da: 1990,
+    quando: '1990',
     titolo: 'Il Progetto Giovani',
     testo:
-      "Con la pista sintetica l'atletica entra nelle scuole. Oggi i corsi di avviamento contano oltre cento ragazzi, e alcuni sono arrivati ai palcoscenici nazionali.",
+      "Dagli anni Novanta, con la pista sintetica, l'atletica entra nelle scuole. Oggi i corsi di avviamento contano oltre cento ragazzi, e alcuni sono arrivati ai palcoscenici nazionali.",
   },
   {
+    da: 2012,
     quando: '2012',
     titolo: 'Run for Parkinson',
     testo:
       "Si aggiunge alle gare che la società organizza da sempre: Campionati Italiani giovanili e amatori, Trofeo Prassoli dei lanci, Criterium Mondiale di Marcia, Vivicittà.",
   },
   {
+    da: 2026,
     quando: 'Oggi',
     titolo: "Settant'anni",
     testo:
@@ -72,16 +83,19 @@ const TAPPE = [
 const ANIME = [
   {
     nome: 'Settore giovanile',
+    foto: '/foto/spinta-sul-blocco.jpg',
     testo: 'I corsi di avviamento, dai 3 ai 15 anni, divisi per età con il proprio tecnico.',
     link: { href: '/corsi', label: 'I corsi' },
   },
   {
     nome: 'Settore assoluto',
+    foto: '/foto/via-alla-batteria-100m.jpg',
     testo: 'Gli agonisti che gareggiano in pista, su strada e nei cross: velocità, mezzofondo, salti e lanci.',
     link: { href: '/corsi/orari#assoluti', label: 'Orari degli assoluti' },
   },
   {
     nome: 'Amatori e master',
+    foto: '/foto/partenza-dei-master.jpg',
     testo: 'Un gruppo numeroso che corre tutto l’anno su strada, nei trail e in pista, e sale sul podio a ogni età.',
     link: { href: '/corsi/orari#adulti', label: 'Correre da adulti' },
   },
@@ -90,6 +104,15 @@ const ANIME = [
 export default async function SocietaPage() {
   const storiche = await fotoStoriche(5);
   const rec = statistiche(2026);
+
+  // le foto d'archivio finiscono nella tappa del loro periodo
+  const tappe: Tappa[] = TAPPE.map((t, i) => {
+    const fine = TAPPE[i + 1]?.da ?? 9999;
+    const foto = storiche
+      .filter((f) => Number(f.year) >= t.da && Number(f.year) < fine)
+      .map((f) => ({ src: f.src, srcSet: srcSetDi(f.src, 800), alt: f.title, anno: f.year }));
+    return { quando: t.quando, titolo: t.titolo, testo: t.testo, foto };
+  });
 
   return (
     <main>
@@ -102,86 +125,54 @@ export default async function SocietaPage() {
           <p className="lead">
             Dal 1955 al Campo Giovani di Voghera: una sola squadra bianco-azzurra, dai bambini di tre anni ai master.
           </p>
-          <nav className="anchors" aria-label="Sezioni della pagina">
-            {ANCORE.map((a) => (
-              <a key={a.id} href={`#${a.id}`}>{a.label}</a>
-            ))}
-            <Link href="/record">Record</Link>
-          </nav>
         </div>
       </section>
 
-      <section id="valori" style={{ padding: 'clamp(16px,3vw,30px) 0', scrollMarginTop: 80 }}>
-        <div className="wrap">
-          <div className="valori">
-            <h2 className="valori__titolo">In cosa crediamo</h2>
-            <ul>
+      <div className="wrap soc">
+        <aside className="soc__indice">
+          <IndiceLaterale voci={ANCORE} />
+        </aside>
+
+        <div className="soc__main">
+          <section id="valori" className="fb fb--valori">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="fb__img" src="/foto/la-squadra-maschile.jpg" srcSet={srcSetDi('/foto/la-squadra-maschile.jpg')} sizes={MISURE.colonna} alt="" loading="lazy" decoding="async" />
+            <h2 className="fb__titolo">I nostri valori</h2>
+            <dl className="valori2">
               {VALORI.map((v) => (
-                <li key={v.nome}>
-                  <h3>{v.nome}</h3>
-                  <p>{v.testo}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section id="storia" style={{ padding: 'clamp(40px,6vw,80px) 0 clamp(20px,4vw,40px)', scrollMarginTop: 80 }}>
-        <div className="wrap">
-          <div className="rule-top">
-            <h2 className="title-xl">La nostra storia</h2>
-            <ol className="tappe">
-              {TAPPE.map((t) => (
-                <li key={t.quando}>
-                  <span className="tappe__quando mono">{t.quando}</span>
-                  <div>
-                    <h3>{t.titolo}</h3>
-                    <p>{t.testo}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-
-            {storiche.length > 0 && (
-              <div style={{ marginTop: 40 }}>
-                <h3 className="label" style={{ margin: 0 }}>Dall&apos;archivio della società</h3>
-                <div className="archive-strip">
-                  {storiche.map((f) => (
-                    <figure key={f.src}>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={f.src} srcSet={srcSetDi(f.src, 800)} sizes={MISURE.miniatura} alt={f.title} loading="lazy" decoding="async" />
-                      <figcaption>{f.year}</figcaption>
-                    </figure>
-                  ))}
+                <div key={v.nome}>
+                  <dt>{v.nome}</dt>
+                  <dd>{v.testo}</dd>
                 </div>
-              </div>
-            )}
-          </div>
-        </div>
-      </section>
+              ))}
+            </dl>
+          </section>
 
-      <section id="squadra" style={{ padding: 'clamp(30px,5vw,60px) 0', scrollMarginTop: 80 }}>
-        <div className="wrap">
-          <div className="rule-top">
+          <section id="storia" className="soc__sez">
+            <h2 className="title-xl">La nostra storia</h2>
+            <p className="soc__intro">Dalla Ginnastica Iriense di fine Ottocento alla squadra di oggi. Scorri: la corsia si riempie anno dopo anno.</p>
+            <TimelineStoria tappe={tappe} />
+          </section>
+
+          <section id="squadra" className="soc__sez">
             <h2 className="title-xl">La squadra</h2>
-            <div className="anime">
+            <p className="soc__intro">Oltre 150 atleti in tre gruppi, sulla stessa pista.</p>
+            <div className="anime2">
               {ANIME.map((a) => (
-                <div key={a.nome} className="anime__item">
+                <Link key={a.nome} href={a.link.href} className="fb anime2__item">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img className="fb__img" src={a.foto} srcSet={srcSetDi(a.foto)} sizes="(min-width: 900px) 320px, 100vw" alt="" loading="lazy" decoding="async" />
                   <h3>{a.nome}</h3>
                   <p>{a.testo}</p>
-                  <Link href={a.link.href}>{a.link.label}</Link>
-                </div>
+                  <span className="anime2__link">{a.link.label}</span>
+                </Link>
               ))}
             </div>
+          </section>
 
-            <div className="photo" style={{ height: 'clamp(220px,36vw,420px)', marginTop: 28 }}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/foto/podio-master-maschile.jpg" srcSet={srcSetDi('/foto/podio-master-maschile.jpg')} sizes={MISURE.piena} alt="Master dell'Iriense sul podio" loading="lazy" decoding="async" />
-            </div>
-
-            <h3 className="label" style={{ margin: '40px 0 0' }}>Lo staff</h3>
-            <div style={{ marginTop: 10, borderTop: '1px solid var(--line)' }}>
+          <section id="staff" className="soc__sez">
+            <h2 className="title-lg">Lo staff</h2>
+            <div style={{ marginTop: 20, borderTop: '1px solid var(--line)' }}>
               <div className="staff-row"><span>Presidente</span><span>Lorenzo Somenzini</span></div>
               <div className="staff-row"><span>Direzione tecnica</span><span>Barbara Volpini · Federica Strada</span></div>
               <div className="staff-row">
@@ -191,24 +182,24 @@ export default async function SocietaPage() {
                 </span>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
+          </section>
 
-      <section style={{ padding: 'clamp(10px,2vw,20px) 0 clamp(60px,9vw,100px)' }}>
-        <div className="wrap">
-          <Link href="/record" className="record-invito">
-            <span className="record-invito__num">{rec.totale}</span>
-            <span>
-              <span className="record-invito__titolo">Record sociali</span>
-              <span className="record-invito__testo">
-                Il più vecchio resiste dal {rec.longevo?.anno}. Cerca il tuo nome tra i primati della società.
+          <section id="primati" className="soc__sez" style={{ paddingBottom: 'clamp(60px,9vw,100px)' }}>
+            <Link href="/record" className="fb record-invito">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="fb__img" src="/foto/corsie-della-pista.jpg" srcSet={srcSetDi('/foto/corsie-della-pista.jpg')} sizes={MISURE.colonna} alt="" loading="lazy" decoding="async" />
+              <span className="record-invito__num">{rec.totale}</span>
+              <span>
+                <span className="record-invito__titolo">Record sociali</span>
+                <span className="record-invito__testo">
+                  Il più vecchio resiste dal {rec.longevo?.anno}. Cerca il tuo nome tra i primati della società.
+                </span>
               </span>
-            </span>
-            <span className="btn btn--light">Vedi i record</span>
-          </Link>
+              <span className="btn btn--light">Vedi i record</span>
+            </Link>
+          </section>
         </div>
-      </section>
+      </div>
     </main>
   );
 }
