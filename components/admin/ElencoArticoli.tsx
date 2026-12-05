@@ -56,7 +56,7 @@ export default function ElencoArticoli(p: Props) {
           </div>
         </div>
 
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center', marginTop: 26 }}>
+        <div className="adm-filtri" style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center', marginTop: 26 }}>
           <input
             className="input"
             type="search"

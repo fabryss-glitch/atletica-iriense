@@ -993,3 +993,9 @@ select.input, .select-wrap select { appearance: none; -webkit-appearance: none; 
   .adm-home--dentro { display: none !important; }
   .adm-account__menu .adm-account__sito { display: block; }
 }
+
+/* Gestione articoli su telefono: ricerca, categoria, stato e ordine a tutta larghezza */
+@media (max-width: 699px) {
+  .adm-filtri > * { flex: 1 1 100% !important; width: 100%; max-width: none; }
+  .adm-filtri > .btn { justify-content: center; }
+}
