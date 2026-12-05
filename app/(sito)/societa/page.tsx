@@ -3,6 +3,9 @@ import Link from 'next/link';
 import { fotoStoriche } from '@/lib/contenuti';
 import { MISURE, srcSetDi } from '@/lib/foto';
 import { statistiche } from '@/lib/record';
+import Contatore from '@/components/Contatore';
+import Nastro from '@/components/Nastro';
+import TestoProgressivo from '@/components/TestoProgressivo';
 import IndiceLaterale from '@/components/IndiceLaterale';
 import TimelineStoria, { type Tappa } from '@/components/TimelineStoria';
 
@@ -16,6 +19,7 @@ export const metadata: Metadata = {
 };
 
 const ANCORE = [
+  { id: 'numeri', label: 'In numeri' },
   { id: 'valori', label: 'Valori' },
   { id: 'storia', label: 'Storia' },
   { id: 'squadra', label: 'La squadra' },
@@ -30,7 +34,7 @@ const VALORI = [
   { nome: 'Divertimento', testo: 'Al campo si viene prima di tutto perché correre, saltare e lanciare è bello.' },
 ];
 
-const TAPPE: Array<Tappa & { da: number }> = [
+const TAPPE: Array<Omit<Tappa, 'foto'> & { da: number }> = [
   {
     da: 1895,
     quando: '1895',
@@ -105,13 +109,25 @@ export default async function SocietaPage() {
   const storiche = await fotoStoriche(5);
   const rec = statistiche(2026);
 
-  // le foto d'archivio finiscono nella tappa del loro periodo
-  const tappe: Tappa[] = TAPPE.map((t, i) => {
-    const fine = TAPPE[i + 1]?.da ?? 9999;
-    const foto = storiche
-      .filter((f) => Number(f.year) >= t.da && Number(f.year) < fine)
-      .map((f) => ({ src: f.src, srcSet: srcSetDi(f.src, 800), alt: f.title, anno: f.year }));
-    return { quando: t.quando, titolo: t.titolo, testo: t.testo, foto };
+  // ogni tappa ha una foto: in bianco e nero con il blu sopra, a colori solo "Oggi".
+  // Per il periodo del Progetto Giovani si usa la foto d'archivio più vecchia, se c'è.
+  const FOTO: Record<string, string> = {
+    '1895': '/foto/corsie-della-pista.jpg',
+    '1930': '/foto/sprint-lanciato-femminile.jpg',
+    '1955': '/foto/partenza-di-gruppo-maschile.jpg',
+    '1970': '/foto/via-alla-batteria-100m.jpg',
+    '1990': storiche[0]?.src ?? '/foto/spinta-sul-blocco.jpg',
+    '2012': '/foto/partenza-dei-master.jpg',
+    Oggi: '/foto/la-squadra-maschile.jpg',
+  };
+  const tappe: Tappa[] = TAPPE.map((t) => {
+    const src = FOTO[t.quando] ?? '/foto/corsie-della-pista.jpg';
+    return {
+      quando: t.quando,
+      titolo: t.titolo,
+      testo: t.testo,
+      foto: { src, srcSet: srcSetDi(src, 1200), alt: '', colore: t.quando === 'Oggi' },
+    };
   });
 
   return (
@@ -134,6 +150,39 @@ export default async function SocietaPage() {
         </aside>
 
         <div className="soc__main">
+          <section id="numeri" className="soc__numeri">
+            <TestoProgressivo
+              className="progressivo--soc"
+              testo="Una società nata da una palestra di fine Ottocento, cresciuta su una pista di periferia e diventata una famiglia di oltre centocinquanta atleti. Ecco chi siamo, in numeri."
+            />
+            <div className="bento">
+              <div className="fb bento__grande" data-anim>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className="fb__img" src="/foto/partenza-di-gruppo-maschile.jpg" srcSet={srcSetDi('/foto/partenza-di-gruppo-maschile.jpg')} sizes="(min-width: 1000px) 560px, 100vw" alt="" loading="lazy" decoding="async" />
+                <span className="bento__num"><Contatore a={71} /></span>
+                <span className="bento__cosa">anni di attività federale, dal 1955</span>
+              </div>
+              <div className="bento__tile bento__tile--azzurro" data-anim>
+                <span className="bento__num"><Contatore a={150} dopo="+" /></span>
+                <span className="bento__cosa">atleti tesserati, dai 3 anni ai master</span>
+              </div>
+              <div className="bento__tile" data-anim>
+                <span className="bento__num"><Contatore a={100} dopo="+" /></span>
+                <span className="bento__cosa">ragazzi ai corsi di avviamento</span>
+              </div>
+              <Link href="/record" className="bento__tile bento__tile--scuro" data-anim>
+                <span className="bento__num"><Contatore a={rec.totale} /></span>
+                <span className="bento__cosa">record sociali: scopri chi li detiene</span>
+              </Link>
+              <div className="fb bento__foto" data-anim>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className="fb__img" src="/foto/corsie-della-pista.jpg" srcSet={srcSetDi('/foto/corsie-della-pista.jpg', 800)} sizes="(min-width: 1000px) 300px, 50vw" alt="" loading="lazy" decoding="async" />
+                <span className="bento__num"><Contatore a={50} dopo="+" /></span>
+                <span className="bento__cosa">anni sulla pista del Campo Giovani</span>
+              </div>
+            </div>
+          </section>
+
           <section id="valori" className="fb fb--valori">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className="fb__img" src="/foto/la-squadra-maschile.jpg" srcSet={srcSetDi('/foto/la-squadra-maschile.jpg')} sizes={MISURE.colonna} alt="" loading="lazy" decoding="async" />
@@ -148,9 +197,11 @@ export default async function SocietaPage() {
             </dl>
           </section>
 
+          <div className="soc__nastro"><Nastro /></div>
+
           <section id="storia" className="soc__sez">
             <h2 className="title-xl">La nostra storia</h2>
-            <p className="soc__intro">Dalla Ginnastica Iriense di fine Ottocento alla squadra di oggi. Scorri: la corsia si riempie anno dopo anno.</p>
+            <p className="soc__intro">Dalla Ginnastica Iriense di fine Ottocento alla squadra di oggi. Usa le frecce o tocca un anno per andare avanti.</p>
             <TimelineStoria tappe={tappe} />
           </section>
 
@@ -159,7 +210,7 @@ export default async function SocietaPage() {
             <p className="soc__intro">Oltre 150 atleti in tre gruppi, sulla stessa pista.</p>
             <div className="anime2">
               {ANIME.map((a) => (
-                <Link key={a.nome} href={a.link.href} className="fb anime2__item">
+                <Link key={a.nome} href={a.link.href} className="fb anime2__item" data-anim>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img className="fb__img" src={a.foto} srcSet={srcSetDi(a.foto)} sizes="(min-width: 900px) 320px, 100vw" alt="" loading="lazy" decoding="async" />
                   <h3>{a.nome}</h3>

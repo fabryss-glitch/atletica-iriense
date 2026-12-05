@@ -1,3 +1,6 @@
+import Contatore from '@/components/Contatore';
+import Nastro from '@/components/Nastro';
+import TestoProgressivo from '@/components/TestoProgressivo';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { preload } from 'react-dom';
@@ -71,22 +74,23 @@ export default async function Home() {
 
       <section className="dark">
         <div className="wrap stats">
-          <div><b>1955</b><span>dal</span></div>
-          <div><b>150+</b><span>atleti tesserati</span></div>
+          <div><b><Contatore da={1895} a={1955} /></b><span>dal</span></div>
+          <div><b><Contatore a={150} dopo="+" /></b><span>atleti tesserati</span></div>
           <div><b>3–99</b><span>anni, tutte le età</span></div>
-          <div><b>5</b><span>gruppi per età</span></div>
+          <div><b><Contatore a={177} /></b><span>record sociali</span></div>
         </div>
       </section>
+
+      <Nastro />
 
       <section style={{ padding: 'clamp(40px,6vw,70px) 0 clamp(20px,4vw,40px)' }}>
         <div className="wrap" style={{ display: 'flex', flexWrap: 'wrap', gap: 'clamp(16px,4vw,40px)', alignItems: 'flex-start' }}>
           <div className="eyebrow" style={{ flex: '1 1 150px', paddingTop: 8 }}>Chi siamo</div>
           <div style={{ flex: '3 1 min(100%,760px)' }}>
-            <p style={{ margin: 0, fontWeight: 500, letterSpacing: '-.015em', lineHeight: 1.25, fontSize: 'clamp(26px,3.4vw,46px)', textWrap: 'pretty' }}>
-              Siamo una società storica dell&apos;Oltrepò Pavese, nata nel 1955 al Campo Giovani. Cresciamo attorno a quattro valori:
-              impegno, rispetto, condivisione e divertimento. Corse, salti e lanci — dai corsi di avviamento per bambini fino ai master
-              che continuano a gareggiare a livello nazionale.
-            </p>
+            <TestoProgressivo
+              className="progressivo--home"
+              testo="Siamo una società storica dell'Oltrepò Pavese, nata nel 1955 al Campo Giovani. Cresciamo attorno a quattro valori: impegno, rispetto, condivisione e divertimento. Corse, salti e lanci, dai corsi di avviamento per bambini fino ai master che continuano a gareggiare a livello nazionale."
+            />
             <Link href="/societa" className="link-line" style={{ marginTop: 26 }}>La società</Link>
           </div>
         </div>

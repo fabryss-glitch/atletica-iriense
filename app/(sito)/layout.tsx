@@ -1,5 +1,6 @@
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import Animazioni from '@/components/Animazioni';
 
 export default function SitoLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -7,6 +8,7 @@ export default function SitoLayout({ children }: { children: React.ReactNode }) 
       <Header />
       <div className="page-body">{children}</div>
       <Footer />
+      <Animazioni />
     </div>
   );
 }

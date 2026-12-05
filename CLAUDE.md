@@ -51,6 +51,8 @@ Le sei corsie verticali di sfondo del design originale sono state tolte su richi
   (dove serve un h2 solo per i lettori di schermo si usa `sr-only`).
 - Prestazioni: video in `public/assets` compressi (home 1,4 MB, con `hero-poster.jpg` precaricato); foto, video e documenti
   in cache una settimana (`next.config.ts`). Ogni pagina ha `alternates.canonical`; l'immagine di condivisione è `app/opengraph-image.jpg`.
+- Animazioni: `components/Animazioni.tsx` (titoli che salgono, `data-anim` a ventaglio, parallasse su `.fb__img`), `Contatore`, `Nastro`, `TestoProgressivo`, `TimelineStoria`. Tutte rispettano `prefers-reduced-motion` e senza JS il contenuto resta visibile.
+- Foto con sfumatura blu: classe `.fb` con `<img className="fb__img">` dentro (al posto dei riquadri blu pieni).
 - Design: per pagine nuove seguire la skill `frontend-design` (numerazioni solo per vere sequenze, una sola cosa forte per pagina).
 - Attenzione: scrivendo `\u0300-\u036f` in un file, alcuni strumenti lo convertono in caratteri reali invisibili. Controllare dopo.
 
