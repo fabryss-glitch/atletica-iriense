@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { AMATORI, ASSOLUTI, GRUPPI } from '@/lib/corsi';
 import { MODULO_ISCRIZIONE } from '@/lib/link';
+import ApriDaAncora from '@/components/ApriDaAncora';
 
 export const metadata: Metadata = {
   title: 'Gruppi e orari dei corsi',
@@ -58,21 +59,37 @@ export default function OrariPage() {
             <span style={{ flex: '1 1 260px', minWidth: 0 }}>Quando e dove</span>
           </div>
           {RIGHE.map((g) => (
-            <div className="trow gruppo" id={ancora(g.cat)} key={g.cat}>
-              <span style={{ flex: '1 1 200px', minWidth: 0 }}>
-                <span className="gruppo__cat">{g.cat}</span>
-                <span className="gruppo__tecnico">{g.tecnico}</span>
-              </span>
-              <span className="mono gruppo__anni">
-                <span className="gruppo__etichetta">Nati nel </span>
-                {g.anni}
-              </span>
-              <span style={{ flex: '1 1 260px', minWidth: 0, fontSize: 16 }}>
-                {g.quando}
-                <span style={{ display: 'block', fontSize: 14, color: 'var(--muted)', marginTop: 4 }}>{g.dove}</span>
-              </span>
+            <div id={ancora(g.cat)} key={g.cat} className="gruppo-voce">
+              {/* computer: una riga della tabella */}
+              <div className="trow gruppo">
+                <span style={{ flex: '1 1 200px', minWidth: 0 }}>
+                  <span className="gruppo__cat">{g.cat}</span>
+                  <span className="gruppo__tecnico">{g.tecnico}</span>
+                </span>
+                <span className="mono gruppo__anni">
+                  <span className="gruppo__etichetta">Nati nel </span>
+                  {g.anni}
+                </span>
+                <span style={{ flex: '1 1 260px', minWidth: 0, fontSize: 16 }}>
+                  {g.quando}
+                  <span style={{ display: 'block', fontSize: 14, color: 'var(--muted)', marginTop: 4 }}>{g.dove}</span>
+                </span>
+              </div>
+              {/* telefono: una voce dell'accordion */}
+              <details className="gruppo-acc">
+                <summary>
+                  <span className="gruppo-acc__cat">{g.cat}</span>
+                  <span className="mono gruppo-acc__anni">{g.anni}</span>
+                </summary>
+                <dl className="gruppo-acc__corpo">
+                  <div><dt>Tecnico</dt><dd>{g.tecnico}</dd></div>
+                  <div><dt>Quando</dt><dd>{g.quando}</dd></div>
+                  <div><dt>Dove</dt><dd>{g.dove}</dd></div>
+                </dl>
+              </details>
             </div>
           ))}
+          <ApriDaAncora />
           <p style={{ margin: '18px 0 0', fontSize: 14, color: 'var(--muted)' }}>
             Campo Giovani: Via Luigi Barbieri 182, Voghera. Info: <a href="mailto:atleticairiense@gmail.com">atleticairiense@gmail.com</a>
           </p>
