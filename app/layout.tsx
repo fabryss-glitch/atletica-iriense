@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from 'next';
 // Font ospitati dal sito stesso (nessuna richiesta a Google Fonts).
-import '@fontsource/onest/latin-300.css';
 import '@fontsource/onest/latin-400.css';
 import '@fontsource/onest/latin-500.css';
 import '@fontsource/onest/latin-600.css';
@@ -10,8 +9,9 @@ import '@fontsource/space-mono/latin-400.css';
 import '@fontsource/space-mono/latin-700.css';
 import '@fontsource/anton/latin-400.css';
 import './globals.css';
+import { indirizzoSito } from '@/lib/url';
 
-const sito = process.env.NEXT_PUBLIC_SITE_URL || 'https://atletica-iriense.vercel.app';
+const sito = indirizzoSito();
 
 export const metadata: Metadata = {
   metadataBase: new URL(sito),
@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     locale: 'it_IT',
     siteName: 'Atletica Iriense Voghera',
   },
+  twitter: { card: 'summary_large_image' },
 };
 
 export const viewport: Viewport = {

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import ContattiForm from '@/components/ContattiForm';
+import { FACEBOOK } from '@/lib/link';
 
 export const metadata: Metadata = {
   title: 'Contatti',
@@ -51,7 +52,7 @@ export default function ContattiPage() {
           <div>
             <div className="k">Social</div>
             <div className="v" style={{ lineHeight: 1.55 }}>
-              <a href="https://www.facebook.com/search/top?q=Atletica%20Iriense" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--blue-light)' }}>Facebook</a>
+              <a href={FACEBOOK} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--blue-light)' }}>Facebook</a>
               <br />
               <a href="https://x.com/AtleticaIriense" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--blue-light)' }}>@AtleticaIriense</a>
             </div>

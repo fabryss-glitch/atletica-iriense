@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { annoDi, type Articolo } from '@/lib/supabase';
 import { aperturaUtile } from '@/lib/testo';
+import { MISURE, srcSetDi } from '@/lib/foto';
 
 type Props = {
   a: Articolo;
@@ -27,7 +28,7 @@ export default function ArticoloView({ a, indietro, urlCondivisione }: Props) {
         <div className="art-hero__inner">
           {cover ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={cover} alt={a.caption || ''} />
+            <img src={cover} srcSet={srcSetDi(cover)} sizes={MISURE.piena} alt={a.caption || ''} fetchPriority="high" />
           ) : (
             <div className="art-hero__fallback" aria-hidden="true">
               <span>{annoDi(a)}</span>
@@ -78,7 +79,7 @@ export default function ArticoloView({ a, indietro, urlCondivisione }: Props) {
               <figure className="art-figure">
                 <div className="photo">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={seconda} alt={a.caption2 || ''} loading="lazy" />
+                  <img src={seconda} srcSet={srcSetDi(seconda)} sizes={MISURE.colonna} alt={a.caption2 || ''} loading="lazy" decoding="async" />
                 </div>
                 {(a.caption2 || a.caption) && <figcaption>{a.caption2 || a.caption}</figcaption>}
               </figure>
@@ -89,7 +90,7 @@ export default function ArticoloView({ a, indietro, urlCondivisione }: Props) {
                 {altre.map((src) => (
                   <div className="photo" key={src}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={src} alt="" loading="lazy" />
+                    <img src={src} srcSet={srcSetDi(src, 1200)} sizes={MISURE.card} alt="" loading="lazy" decoding="async" />
                   </div>
                 ))}
               </div>

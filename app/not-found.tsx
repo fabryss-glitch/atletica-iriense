@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import Lanes from '@/components/Lanes';
 import Video404 from '@/components/Video404';
 
 export const metadata = { title: 'Pagina non trovata' };
@@ -7,7 +6,6 @@ export const metadata = { title: 'Pagina non trovata' };
 export default function NotFound() {
   return (
     <div className="nf">
-      <Lanes />
       <header className="wrap" style={{ position: 'relative', zIndex: 2, width: '100%', minHeight: 74, display: 'flex', alignItems: 'center' }}>
         <Link href="/" className="brand">
           {/* eslint-disable-next-line @next/next/no-img-element */}

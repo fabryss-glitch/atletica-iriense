@@ -49,13 +49,6 @@ img { display: block; }
 main { position: relative; z-index: 6; flex: 1 0 auto; }
 .wrap { max-width: 1320px; margin: 0 auto; padding: 0 var(--gutter); }
 
-/* corsie verticali decorative (sei colonne) */
-.lanes { position: fixed; inset: 0; z-index: 1; pointer-events: none; display: flex; justify-content: center; }
-.lanes > div { width: 100%; max-width: 1320px; padding: 0 var(--gutter); display: grid; grid-template-columns: repeat(6, 1fr); }
-.lanes span { border-left: 1px solid rgba(20, 22, 26, 0.09); }
-.lanes span:last-child { border-right: 1px solid rgba(20, 22, 26, 0.09); }
-@media (max-width: 559px) { .lanes { display: none; } }
-
 /* ---------- tipografia ---------- */
 .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--blue); }
 .eyebrow--light { color: var(--blue-light); font-size: 11px; }
@@ -406,8 +399,6 @@ textarea.input { resize: vertical; line-height: 1.55; }
 
 /* ---------- 404 ---------- */
 .nf { position: relative; min-height: 100svh; display: flex; flex-direction: column; background: #0d0d0d; color: var(--paper); overflow: hidden; }
-.nf .lanes { position: absolute; z-index: 0; }
-.nf .lanes span { border-color: rgba(255, 255, 255, 0.05); }
 .nf .brand, .nf .brand:hover { color: var(--paper); }
 .nf .brand__name small { color: rgba(255, 255, 255, 0.5); }
 .nf__main {
@@ -532,3 +523,18 @@ textarea.input { resize: vertical; line-height: 1.55; }
 .adm-footer span { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
 .progress { height: 4px; border-radius: 4px; background: rgba(20, 22, 26, 0.1); overflow: hidden; margin-top: 12px; }
 .progress span { display: block; height: 100%; background: var(--blue); transition: width 0.2s; }
+
+/* Gruppi e orari (/corsi/orari) */
+.gruppo { scroll-margin-top: 90px; }
+.gruppo__cat { display: block; font-weight: 800; letter-spacing: -0.02em; text-transform: uppercase; font-size: clamp(20px, 2.2vw, 26px); line-height: 1; }
+.gruppo__tecnico { display: block; font-size: 15px; font-weight: 700; color: var(--blue); margin-top: 6px; }
+.gruppo__anni { flex: 0 0 130px; white-space: nowrap; font-weight: 700; font-size: 17px; }
+.gruppo__etichetta { display: none; }
+.gruppi-link { display: grid; text-decoration: none; transition: transform 0.2s ease; }
+.gruppi-link:hover { transform: translateY(-2px); }
+@media (max-width: 599px) {
+  .gruppi__thead { display: none; }
+  .gruppo { gap: 10px; }
+  .gruppo__anni { flex-basis: 100%; font-size: 15px; }
+  .gruppo__etichetta { display: inline; font-family: inherit; font-weight: 500; color: var(--muted); }
+}

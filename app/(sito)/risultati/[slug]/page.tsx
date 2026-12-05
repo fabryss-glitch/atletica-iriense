@@ -5,6 +5,7 @@ import ArticoloView from '@/components/ArticoloView';
 import PostCard from '@/components/PostCard';
 import { articoloDaSlug, articoliRecenti } from '@/lib/contenuti';
 import { normalizzaSlug } from '@/lib/supabase';
+import { indirizzoSito } from '@/lib/url';
 
 // Le pagine si generano alla prima visita e si aggiornano ogni minuto:
 // un articolo appena pubblicato dall'area riservata compare entro 60 secondi.
@@ -38,7 +39,7 @@ export default async function ArticoloPage({ params }: Props) {
   }
 
   const altri = await articoliRecenti(3, a.slug);
-  const sito = process.env.NEXT_PUBLIC_SITE_URL || 'https://atletica-iriense.vercel.app';
+  const sito = indirizzoSito();
 
   return (
     <main>

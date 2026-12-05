@@ -2,13 +2,36 @@ import Link from 'next/link';
 import HeroVideo from '@/components/HeroVideo';
 import PostCard from '@/components/PostCard';
 import { articoliRecenti } from '@/lib/contenuti';
+import { indirizzoSito } from '@/lib/url';
+import { MISURE, srcSetDi } from '@/lib/foto';
 
 export const revalidate = 60;
 
 const FOTO = {
-  corsi: 'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=2000&q=80',
-  appuntamenti: 'https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=2000&q=80',
-  galleria: 'https://images.unsplash.com/photo-1607962837359-5e7e89f86776?auto=format&fit=crop&w=1400&q=80',
+  corsi: '/foto/via-alla-batteria-100m.jpg',
+  appuntamenti: '/foto/partenza-dei-master.jpg',
+  galleria: '/foto/la-squadra-maschile.jpg',
+};
+
+
+/** Scheda della società per Google (dati strutturati schema.org). */
+const SCHEDA = {
+  '@context': 'https://schema.org',
+  '@type': 'SportsClub',
+  name: 'Atletica Iriense Voghera',
+  sport: 'Atletica leggera',
+  foundingDate: '1955',
+  url: indirizzoSito(),
+  logo: `${indirizzoSito()}/assets/logo-iriense.png`,
+  email: 'atleticairiense@gmail.com',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Via Luigi Barbieri 182',
+    postalCode: '27058',
+    addressLocality: 'Voghera',
+    addressRegion: 'PV',
+    addressCountry: 'IT',
+  },
 };
 
 export default async function Home() {
@@ -16,6 +39,7 @@ export default async function Home() {
 
   return (
     <main>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(SCHEDA) }} />
       <section className="hero">
         <HeroVideo src="/assets/hero-iriense.mp4" />
         <div className="hero__shade" />
@@ -32,7 +56,7 @@ export default async function Home() {
               bianco-azzurra, tre discipline, una sola passione.
             </p>
             <div className="hero__actions">
-              <Link href="/corsi" className="btn btn--light">Iscrivi tuo figlio</Link>
+              <Link href="/corsi" className="btn btn--light">Iscriviti</Link>
               <Link href="/risultati" className="btn btn--ghost-light">I nostri risultati</Link>
             </div>
           </div>
@@ -66,7 +90,7 @@ export default async function Home() {
         <div className="wrap" style={{ display: 'flex', flexDirection: 'column', gap: 'clamp(18px,3vw,28px)' }}>
           <article className="feature">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={FOTO.corsi} alt="" style={{ objectPosition: '50% 40%' }} />
+            <img src={FOTO.corsi} srcSet={srcSetDi(FOTO.corsi)} sizes={MISURE.piena} alt="" loading="lazy" decoding="async" style={{ objectPosition: '50% 40%' }} />
             <div className="feature__shade" style={{ background: 'linear-gradient(100deg,rgba(20,22,26,.9) 0%,rgba(20,22,26,.72) 42%,rgba(20,22,26,.12) 78%)' }} />
             <div className="feature__body">
               <div className="eyebrow eyebrow--light">Corsi</div>
@@ -81,16 +105,16 @@ export default async function Home() {
 
           <article className="feature" style={{ justifyContent: 'flex-end' }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={FOTO.appuntamenti} alt="" style={{ objectPosition: '50% 45%' }} />
-            <div className="feature__shade" style={{ background: 'linear-gradient(260deg,rgba(20,22,26,.9) 0%,rgba(20,22,26,.72) 42%,rgba(20,22,26,.1) 78%)' }} />
+            <img src={FOTO.appuntamenti} srcSet={srcSetDi(FOTO.appuntamenti)} sizes={MISURE.piena} alt="" loading="lazy" decoding="async" style={{ objectPosition: '30% 45%' }} />
+            <div className="feature__shade" style={{ background: 'linear-gradient(260deg,rgba(20,22,26,.94) 0%,rgba(20,22,26,.88) 50%,rgba(20,22,26,.55) 85%,rgba(20,22,26,.35) 100%)' }} />
             <div className="feature__body">
-              <div className="eyebrow eyebrow--light">Prossimi appuntamenti</div>
-              <h3>Ripartenza corsi</h3>
+              <div className="eyebrow eyebrow--light">Stagione 2026-2027</div>
+              <h3>Iscrizioni aperte</h3>
               <p>
-                I gruppi tornano in pista <b>lunedì 22 settembre</b> al Campo Giovani. Le iscrizioni sono aperte per tutte le categorie,
-                dai primi passi ai ragazzi delle superiori.
+                Ci si iscrive <b>tutto l&apos;anno</b>, in ogni categoria: dagli Esordienti 4 agli Assoluti, più il corso per adulti al
+                Campo Giovani. Cerca il tuo anno di nascita e trovi gruppo, tecnico e orari.
               </p>
-              <Link href="/contatti" className="btn btn--light">Contattaci</Link>
+              <Link href="/corsi/orari" className="btn btn--light">Gruppi e orari</Link>
             </div>
           </article>
         </div>
@@ -113,7 +137,7 @@ export default async function Home() {
       <section className="banner" style={{ marginTop: 'clamp(30px,5vw,50px)' }}>
         <div className="banner__inner">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={FOTO.galleria} alt="" />
+          <img src={FOTO.galleria} srcSet={srcSetDi(FOTO.galleria)} sizes={MISURE.piena} alt="" loading="lazy" decoding="async" />
           <div className="banner__shade" />
           <div className="wrap banner__content">
             <h2>

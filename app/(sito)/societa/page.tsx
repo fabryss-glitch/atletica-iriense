@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import RecordTabs, { type CategoriaPrimati, type Titolo } from '@/components/RecordTabs';
 import primatiJson from '@/data/record.json';
 import { fotoStoriche } from '@/lib/contenuti';
+import { MISURE, srcSetDi } from '@/lib/foto';
 
 export const revalidate = 3600;
 
@@ -105,7 +106,7 @@ export default async function SocietaPage() {
             <figure className="art-figure">
               <div className="photo">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="https://iriense.wordpress.com/wp-content/uploads/2024/05/ultima-lezione-campo-giovani.jpg" alt="Atleti al Campo Giovani" loading="lazy" style={{ objectPosition: '50% 30%' }} />
+                <img src="https://iriense.wordpress.com/wp-content/uploads/2024/05/ultima-lezione-campo-giovani.jpg" srcSet={srcSetDi("https://iriense.wordpress.com/wp-content/uploads/2024/05/ultima-lezione-campo-giovani.jpg")} sizes={MISURE.colonna} alt="Atleti al Campo Giovani" loading="lazy" decoding="async" style={{ objectPosition: '50% 30%' }} />
               </div>
               <figcaption>L&apos;ultima lezione della stagione al Campo Giovani, sede della società dagli anni Settanta.</figcaption>
             </figure>
@@ -117,7 +118,7 @@ export default async function SocietaPage() {
                   {storiche.map((f) => (
                     <figure key={f.src}>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={f.src} alt={f.title} loading="lazy" />
+                      <img src={f.src} srcSet={srcSetDi(f.src, 800)} sizes={MISURE.miniatura} alt={f.title} loading="lazy" decoding="async" />
                       <figcaption>{f.year}</figcaption>
                     </figure>
                   ))}
@@ -186,7 +187,7 @@ export default async function SocietaPage() {
         </p>
         <div className="photo" style={{ height: 'clamp(220px,36vw,400px)', marginTop: 28 }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="https://images.unsplash.com/photo-1502224562085-639556652f33?auto=format&fit=crop&w=1400&q=80" alt="" loading="lazy" />
+          <img src="/foto/podio-master-maschile.jpg" srcSet={srcSetDi("/foto/podio-master-maschile.jpg")} sizes={MISURE.colonna} alt="" loading="lazy" decoding="async" />
         </div>
       </Sezione>
 

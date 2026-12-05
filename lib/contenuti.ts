@@ -188,3 +188,17 @@ export async function fotoStoriche(n = 5): Promise<Foto[]> {
   }
   return out;
 }
+
+/** Slug e data di tutti gli articoli pubblicati, per la sitemap. */
+export async function slugPerSitemap(): Promise<{ slug: string; date_iso: string | null }[]> {
+  if (supabaseConfigurato) {
+    const { data } = await supabaseServer()
+      .from('articoli')
+      .select('slug,date_iso')
+      .eq('published', true)
+      .order('date_iso', { ascending: false, nullsFirst: false })
+      .range(0, 4999);
+    return (data ?? []) as { slug: string; date_iso: string | null }[];
+  }
+  return locali.filter((a) => a.published).map((a) => ({ slug: a.slug, date_iso: a.date_iso ?? null }));
+}

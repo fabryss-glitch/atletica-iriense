@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { MISURE, srcSetDi } from '@/lib/foto';
+import { MODULO_ISCRIZIONE } from '@/lib/link';
 
 export const metadata: Metadata = {
   title: 'Corsi per bambini e ragazzi',
@@ -11,29 +13,29 @@ const FASCE = [
     name: 'Primi passi',
     age: '3-5 anni',
     nuovo: true,
-    img: 'https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?auto=format&fit=crop&w=1600&q=80',
+    img: '/foto/corsie-della-pista.jpg',
     desc: 'Gioco e attività motorie semplici per un primo approccio al movimento, in un ambiente sicuro e stimolante.',
   },
   {
     name: 'Baby atletica',
     age: '6-11 anni',
     nuovo: false,
-    img: 'https://images.unsplash.com/photo-1607962837359-5e7e89f86776?auto=format&fit=crop&w=1600&q=80',
+    img: '/foto/partenza-di-staffetta.jpg',
     desc: 'Corsa, salti e lanci sotto forma di gioco. Le prime gare di categoria, i cross e il Club del Miglio.',
   },
   {
     name: 'Ragazzi e cadetti',
     age: '12 anni in su',
     nuovo: false,
-    img: 'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1600&q=80',
+    img: '/foto/sprint-lanciato-femminile.jpg',
     desc: 'Allenamenti mirati per chi vuole crescere davvero: velocità, ostacoli, mezzofondo, salti e lanci verso i campionati.',
   },
 ];
 
 const INFO = [
   { k: 'Dove', v: 'Campo Giovani — Via Barbieri 182, Voghera' },
-  { k: 'Ripartenza corsi', v: '22 settembre' },
-  { k: 'Età', v: "Dai 3 anni alle scuole superiori, gruppi per fascia d'età" },
+  { k: 'Stagione', v: '2026-2027, da settembre a giugno' },
+  { k: 'Età', v: 'Dai nati nel 2023 agli adulti, gruppi per anno di nascita' },
   { k: 'Info e iscrizioni', v: 'atleticairiense@gmail.com' },
 ];
 
@@ -60,7 +62,7 @@ export default function CorsiPage() {
         <div className="wrap">
           <div className="photo" style={{ height: 'clamp(210px,40vw,420px)' }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="https://images.unsplash.com/photo-1461897104016-0b3b00cc81ee?auto=format&fit=crop&w=1800&q=80" alt="" />
+            <img src="/foto/partenza-di-gruppo-maschile.jpg" srcSet={srcSetDi("/foto/partenza-di-gruppo-maschile.jpg")} sizes={MISURE.piena} alt="" fetchPriority="high" />
           </div>
         </div>
       </section>
@@ -71,7 +73,7 @@ export default function CorsiPage() {
             <article key={f.name} className={`fascia${i % 2 === 1 ? ' fascia--dark' : ''}`}>
               <div className="fascia__img">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={f.img} alt="" loading="lazy" />
+                <img src={f.img} srcSet={srcSetDi(f.img, 1200)} sizes={MISURE.card} alt="" loading="lazy" decoding="async" />
               </div>
               <div className="fascia__body">
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
@@ -83,6 +85,19 @@ export default function CorsiPage() {
               </div>
             </article>
           ))}
+        </div>
+      </section>
+
+      <section style={{ padding: 'clamp(8px,2vw,20px) 0 clamp(24px,4vw,44px)' }}>
+        <div className="wrap">
+          <Link href="/corsi/orari" className="fascia fascia--dark gruppi-link">
+            <div className="fascia__body">
+              <span className="fascia__age">Stagione 2026-2027</span>
+              <h3>Gruppi e orari</h3>
+              <p>Dagli Esordienti 4 agli Assoluti, più il corso per adulti: trova il tuo gruppo dall&apos;anno di nascita, con tecnico, giorni e orari.</p>
+              <span className="btn btn--light" style={{ alignSelf: 'flex-start' }}>Vedi gruppi e orari →</span>
+            </div>
+          </Link>
         </div>
       </section>
 
@@ -111,7 +126,10 @@ export default function CorsiPage() {
                 Campo Giovani · Via Luigi Barbieri 182, Voghera · atleticairiense@gmail.com
               </div>
             </div>
-            <Link href="/contatti#scrivici" className="btn btn--light">Vai al modulo</Link>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+              <a href={MODULO_ISCRIZIONE} target="_blank" rel="noopener noreferrer" className="btn btn--light">Modulo di iscrizione</a>
+              <Link href="/regolamento" className="btn btn--ghost-light">Regolamento e quote</Link>
+            </div>
           </div>
         </div>
       </section>

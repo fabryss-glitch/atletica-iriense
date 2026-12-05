@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { annoDi, type ArticoloBreve } from '@/lib/supabase';
+import { MISURE, srcSetDi } from '@/lib/foto';
 
 type Props = { a: ArticoloBreve; estratto?: boolean; titolo?: number };
 
@@ -11,7 +12,7 @@ export default function PostCard({ a, estratto = false, titolo = 22 }: Props) {
       {cover ? (
         <div className="post-card__img">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={cover} alt="" loading="lazy" />
+          <img src={cover} srcSet={srcSetDi(cover, 1200)} sizes={MISURE.card} alt="" loading="lazy" decoding="async" />
         </div>
       ) : (
         <div className="post-card__archive" aria-hidden="true">

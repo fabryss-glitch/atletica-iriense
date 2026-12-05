@@ -17,17 +17,19 @@ Il design viene da Claude Design (file `.dc.html`, non presenti nel repo). Le pa
 traduzione fedele di quel design: prima di cambiare l'aspetto, chiedere a Fab.
 Palette: inchiostro `#14161A`, carta `#F5F3EF`, blu `#3F7CC4`, blu chiaro `#8FB6E4`.
 Font: Onest (testi e titoli, maiuscoli e molto pesanti), Space Mono (tempi, numeri, anni).
-Elemento ricorrente: sei corsie verticali sottili (`components/Lanes.tsx`).
+Le sei corsie verticali di sfondo del design originale sono state tolte su richiesta della società (novembre 2026).
 
 ## Struttura
-- `app/(sito)/` pagine pubbliche: home, societa, corsi, risultati, risultati/[slug], gallery, contatti, regolamento, privacy
+- `app/(sito)/` pagine pubbliche: home, societa, corsi, corsi/orari, risultati, risultati/[slug], gallery, contatti, regolamento, privacy
 - `app/admin/` + `components/admin/` area riservata (porting del pannello "Blog CMS" di Claude Design)
 - `app/azioni.ts` server actions: modulo contatti (tabella `messaggi`, più avviso email via Resend se c'è
   `RESEND_API_KEY`) e newsletter (tabella `newsletter`); in `/admin` → Messaggi si leggono entrambi
 - `lib/supabase.ts` client, tipi, `slugify`, `normalizzaSlug`, `CATEGORIE`
 - `lib/contenuti.ts` letture lato server per le pagine pubbliche
+- `lib/corsi.ts` gruppi, tecnici e orari della stagione (pagina `/corsi/orari`); `lib/link.ts` modulo iscrizione, PDF regolamento, Facebook
 - `lib/admin.ts` operazioni dell'area riservata (solo browser)
-- `data/articoli.json` 632 articoli dall'export WordPress (2005–2026); `data/record.json` record sociali
+- `data/articoli.json` 648 articoli dall'export WordPress (2005 – 30 novembre 2026); `data/record.json` record sociali
+- `public/foto/` foto della società (dalla selezione `gallery-atletica`, solo atleti maggiorenni o ragazzi grandi), ognuna a 1600px e a 800px (`-800.jpg`), gestite da `lib/foto.ts`
 - `supabase/schema.sql` tabelle, policy RLS, bucket
 - `scripts/import-articoli.mjs` import massivo da terminale (`--dry-run` funziona senza chiavi)
 
@@ -62,8 +64,6 @@ node scripts/import-articoli.mjs data/articoli.json --dry-run
   Sono il primo collaudo da fare.
 
 ## Da fare
-- Sostituire le foto dimostrative Unsplash (home, corsi, amatori, società) con foto della società.
-- Indirizzo vero della pagina Facebook (ora punta a una ricerca), in footer e contatti.
 - Far verificare `/privacy` alla società e aggiungere i dati fiscali del titolare.
 - Copiare su Supabase le foto degli articoli importati, ora ancora su iriense.wordpress.com (non cancellare il vecchio blog).
 - Newsletter: si raccolgono le email, manca un servizio di invio (es. Brevo o Resend).

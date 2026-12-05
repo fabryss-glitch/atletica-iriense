@@ -134,13 +134,20 @@ export default function RecordTabs({ titoli, primati }: { titoli: Titolo[]; prim
               <span style={{ flex: '0 0 clamp(96px,14vw,150px)' }}>Specialità</span>
               <span style={{ flex: '0 0 clamp(84px,12vw,120px)' }}>Prestazione</span>
               <span style={{ flex: '1 1 160px', minWidth: 0 }}>Atleta</span>
-              <span style={{ flex: '0 0 62px', textAlign: 'right' }}>Anno</span>
+              <span style={{ flex: '0 0 62px', textAlign: 'right' }} title="Anno in cui è stato stabilito il record">Anno</span>
             </div>
             {righe.map((r, i) => (
               <div className="trow" key={`${r.spec}-${i}`} style={{ padding: '16px 4px' }}>
                 <span style={{ flex: '0 0 clamp(96px,14vw,150px)', fontWeight: 700, fontSize: 16 }}>{r.spec}</span>
                 <span className="mono" style={{ flex: '0 0 clamp(84px,12vw,120px)', fontWeight: 700, fontSize: 16, color: 'var(--blue)' }}>{r.perf}</span>
-                <span style={{ flex: '1 1 160px', minWidth: 0, fontSize: 16, color: 'rgba(20,22,26,.78)' }}>{nomeLeggibile(r.atleta)}</span>
+                <span style={{ flex: '1 1 160px', minWidth: 0, fontSize: 16, color: 'rgba(20,22,26,.78)' }}>
+                  {nomeLeggibile(r.atleta)}
+                  {/\d/.test(r.nascita ?? '') && (
+                    <span className="mono" style={{ marginLeft: 10, fontSize: 12, color: 'rgba(20,22,26,.5)', whiteSpace: 'nowrap' }}>
+                      classe {r.nascita}
+                    </span>
+                  )}
+                </span>
                 <span className="mono" style={{ flex: '0 0 62px', textAlign: 'right', fontSize: 13, color: 'rgba(20,22,26,.55)' }}>{r.anno || '—'}</span>
               </div>
             ))}

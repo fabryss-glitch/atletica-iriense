@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CATEGORIE, type Foto } from '@/lib/supabase';
+import { MISURE, fotoA, srcSetDi } from '@/lib/foto';
 
 const PASSO = 24;
 
@@ -77,7 +78,7 @@ export default function GalleryGrid({ foto }: { foto: Foto[] }) {
           <figure key={f.src} style={{ gridRow: `span ${i % 6 === 0 ? 3 : 2}` }}>
             <button onClick={() => setAperta(i)} aria-label={`Apri la foto: ${f.title || 'senza titolo'}`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={f.src} alt="" loading="lazy" />
+              <img src={f.src} srcSet={srcSetDi(f.src, 1200)} sizes={MISURE.card} alt={f.title || ''} loading="lazy" decoding="async" />
             </button>
             <figcaption>
               <b>{f.title}</b>
@@ -121,7 +122,7 @@ export default function GalleryGrid({ foto }: { foto: Foto[] }) {
             </button>
             <div>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={corrente.src} alt={corrente.title} />
+              <img src={corrente.src} srcSet={srcSetDi(corrente.src)} sizes={MISURE.piena} alt={corrente.title} />
             </div>
             <button className="round-btn" onClick={() => sposta(1)} aria-label="Foto successiva">
               <Icona d="M9.5 5 16 12l-6.5 7" />
@@ -143,7 +144,7 @@ export default function GalleryGrid({ foto }: { foto: Foto[] }) {
               {scatti.map((s, i) => (
                 <button key={s.src} onClick={() => setAperta(i)} aria-current={i === aperta ? 'true' : undefined} aria-label={`Foto ${i + 1}`}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={s.src} alt="" loading="lazy" />
+                  <img src={fotoA(s.src, 240)} alt="" loading="lazy" decoding="async" />
                 </button>
               ))}
             </div>

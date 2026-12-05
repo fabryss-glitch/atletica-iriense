@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import NewsletterForm from '@/components/NewsletterForm';
+import { FACEBOOK } from '@/lib/link';
 
 export default function Footer() {
   return (
@@ -27,10 +28,11 @@ export default function Footer() {
             <nav className="footer__menu" aria-label="Menu a piè di pagina">
               <Link href="/societa">Società</Link>
               <Link href="/corsi">Corsi</Link>
+              <Link href="/corsi/orari">Gruppi e orari</Link>
               <Link href="/risultati">Articoli</Link>
               <Link href="/gallery">Gallery</Link>
               <Link href="/contatti">Contatti</Link>
-              <Link href="/regolamento">Regolamento del Campo</Link>
+              <Link href="/regolamento">Regolamento</Link>
             </nav>
           </div>
 
@@ -59,7 +61,7 @@ export default function Footer() {
             <NewsletterForm />
             <div className="k" style={{ marginTop: 24 }}>Social</div>
             <p style={{ margin: '12px 0 0', fontSize: 15 }}>
-              <a href="https://www.facebook.com/search/top?q=Atletica%20Iriense" target="_blank" rel="noopener noreferrer">Facebook</a>
+              <a href={FACEBOOK} target="_blank" rel="noopener noreferrer">Facebook</a>
               {' · '}
               <a href="https://x.com/AtleticaIriense" target="_blank" rel="noopener noreferrer">X</a>
             </p>

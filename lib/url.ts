@@ -7,3 +7,8 @@ export function urlRisultati(cat: string, q: string, pagina = 1): string {
   const s = p.toString();
   return s ? `/risultati?${s}` : '/risultati';
 }
+
+/** Indirizzo pubblico del sito, senza barra finale. */
+export function indirizzoSito(): string {
+  return (process.env.NEXT_PUBLIC_SITE_URL || 'https://atletica-iriense.vercel.app').replace(/\/+$/, '');
+}
