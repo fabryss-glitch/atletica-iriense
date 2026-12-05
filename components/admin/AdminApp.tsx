@@ -165,9 +165,9 @@ export default function AdminApp() {
               <button className="adm-tab" aria-current={vista.tipo === 'messaggi' ? 'page' : undefined} onClick={() => vai({ tipo: 'messaggi' })}>Messaggi</button>
             </>
           )}
-          <Link href="/" className="adm-home">{Icone.casa} Torna al sito</Link>
-          {dentro && <MenuAccount email={email} onCambiaPassword={() => setPassword('cambio')} onEsci={() => supabaseBrowser().auth.signOut()} />}
+          <Link href="/" className={`adm-home${dentro ? ' adm-home--dentro' : ''}`}>{Icone.casa} Torna al sito</Link>
         </nav>
+        {dentro && <MenuAccount email={email} onCambiaPassword={() => setPassword('cambio')} onEsci={() => supabaseBrowser().auth.signOut()} />}
       </div>
     </header>
   );

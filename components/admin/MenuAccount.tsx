@@ -1,10 +1,11 @@
 'use client';
 
+import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 
 /**
  * Icona dell'account nella testata dell'area riservata: apre un piccolo menu
- * con l'email con cui si è entrati, "Cambia password" ed "Esci".
+ * con l'email con cui si è entrati, "Torna al sito" (su telefono), "Cambia password" ed "Esci".
  * Resta visibile in tutte le viste, editor compreso.
  */
 export default function MenuAccount({ email, onCambiaPassword, onEsci }: { email: string; onCambiaPassword: () => void; onEsci: () => void }) {
@@ -41,6 +42,7 @@ export default function MenuAccount({ email, onCambiaPassword, onEsci }: { email
             Accesso come
             <b>{email}</b>
           </p>
+          <Link href="/" className="adm-account__sito" onClick={() => setAperto(false)}>Torna al sito</Link>
           <button type="button" onClick={() => { setAperto(false); onCambiaPassword(); }}>Cambia password</button>
           <button type="button" className="adm-account__esci" onClick={() => { setAperto(false); onEsci(); }}>Esci</button>
         </div>

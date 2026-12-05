@@ -982,3 +982,14 @@ select.input, .select-wrap select { appearance: none; -webkit-appearance: none; 
   .cat-acc__lista a[aria-current='true'] { background: rgba(63, 124, 196, 0.12); color: var(--blue); }
   .cat-acc__lista a:hover { background: rgba(63, 124, 196, 0.08); }
 }
+
+/* Area riservata su telefono: logo e account sulla prima riga, sezioni sotto; "Torna al sito" sta nel menu dell'account */
+.adm-account__menu .adm-account__sito { display: none; padding: 10px 12px; border-radius: 6px; font-size: 15px; font-weight: 600; color: var(--ink); text-decoration: none; }
+.adm-account__menu .adm-account__sito:hover, .adm-account__menu .adm-account__sito:focus-visible { background: rgba(63, 124, 196, 0.1); }
+@media (max-width: 699px) {
+  .adm-header__bar > .brand { order: 0; }
+  .adm-header__bar > .adm-account { order: 1; margin-left: auto; }
+  .adm-header__bar > .adm-tabs { order: 2; width: 100%; }
+  .adm-home--dentro { display: none !important; }
+  .adm-account__menu .adm-account__sito { display: block; }
+}
