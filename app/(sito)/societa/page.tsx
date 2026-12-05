@@ -182,8 +182,9 @@ export default async function SocietaPage() {
             />
             <div className="numeri3">
               <div className="numeri3__scheda numeri3__scheda--scura" data-anim>
-                <svg viewBox="0 0 32 32" width="38" height="38" aria-hidden="true" className="numeri3__icona">
-                  <g fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><circle cx="19.5" cy="5.5" r="2.5" /><path d="M8 13.5l4.5-4 5 1.5 3 4.5 4 1" /><path d="M17.5 11l-3.5 7 4.5 3.5-1.5 6.5" /><path d="M14 18l-3 4.5H5" /></g>
+                {/* Icona "directions_run" di Material Symbols (Google, licenza Apache 2.0) */}
+                <svg viewBox="0 -960 960 960" width="40" height="40" aria-hidden="true" className="numeri3__icona">
+                  <path fill="currentColor" d="M535-70v-209l-108-99-36 159q-3 12-13 18.5t-22 4.5l-208-43q-11-2-18-12t-5-22q2-12 12.5-18t21.5-4l171 34 73-369-100 47v104q0 13-8.5 21.5T273-449q-13 0-21.5-8.5T243-479v-125q0-9 5-16.5t13-11.5l146-61q32-14 45.5-17.5T480-714q20 0 35.5 8.5T542-680l42 67q23 37 60 65.5t86 36.5q13 2 21.5 10.5T760-479q0 12-8.5 21t-20.5 7q-57-6-102.5-36.5T543-573l-39 158 81 75q5 5 7.5 10.5T595-318v248q0 13-8.5 21.5T565-40q-13 0-21.5-8.5T535-70Zm-46.5-705.5Q467-797 467-827t21.5-51.5Q510-900 540-900t51.5 21.5Q613-857 613-827t-21.5 51.5Q570-754 540-754t-51.5-21.5Z" />
                 </svg>
                 <p className="numeri3__frase">
                   <span>Una pista di atletica completa</span> al Campo Giovani di Voghera, <span>con velocità, salti e lanci</span> per ogni età.
