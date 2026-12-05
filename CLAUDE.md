@@ -30,6 +30,8 @@ Le sei corsie verticali di sfondo del design originale sono state tolte su richi
 - `lib/admin.ts` operazioni dell'area riservata (solo browser)
 - `data/articoli.json` 648 articoli dall'export WordPress (2005 – 30 novembre 2026); `data/record.json` record sociali
 - `public/foto/` foto della società (dalla selezione `gallery-atletica`, solo atleti maggiorenni o ragazzi grandi), ognuna a 1600px e a 800px (`-800.jpg`), gestite da `lib/foto.ts`
+- `app/api/sveglia` + `vercel.json`: cron giornaliero (6:00 UTC) che fa una lettura su Supabase, perché sul piano gratuito
+  il progetto va in pausa dopo 7 giorni senza richieste (è successo a dicembre 2026). Con `CRON_SECRET` su Vercel solo il cron può chiamarla.
 - `supabase/schema.sql` tabelle, policy RLS, bucket
 - `scripts/import-articoli.mjs` import massivo da terminale (`--dry-run` funziona senza chiavi)
 
