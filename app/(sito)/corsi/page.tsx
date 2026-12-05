@@ -20,7 +20,7 @@ const FASCE = [
     name: 'Baby atletica',
     age: '6-11 anni',
     nuovo: false,
-    img: '/foto/partenza-di-staffetta.jpg',
+    img: '/foto/spinta-sul-blocco.jpg',
     desc: 'Corsa, salti e lanci sotto forma di gioco. Le prime gare di categoria, i cross e il Club del Miglio.',
   },
   {
@@ -69,6 +69,7 @@ export default function CorsiPage() {
 
       <section style={{ padding: 'clamp(24px,4vw,44px) 0' }}>
         <div className="wrap" style={{ display: 'flex', flexDirection: 'column', gap: 'clamp(14px,2.4vw,22px)' }}>
+          <h2 className="sr-only">Corsi per fascia d&apos;età</h2>
           {FASCE.map((f, i) => (
             <article key={f.name} className={`fascia${i % 2 === 1 ? ' fascia--dark' : ''}`}>
               <div className="fascia__img">

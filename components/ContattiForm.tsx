@@ -27,7 +27,7 @@ export default function ContattiForm() {
         <textarea className="input" name="messaggio" rows={5} placeholder="Scrivi qui la tua richiesta" required maxLength={5000} />
       </label>
       <input name="sito" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: 'none' }} />
-      <p style={{ margin: 0, fontSize: 13, color: 'rgba(20,22,26,.55)' }}>
+      <p style={{ margin: 0, fontSize: 13, color: 'rgba(20,22,26,.66)' }}>
         Usiamo i tuoi dati solo per risponderti, come descritto nell&apos;<a href="/privacy">informativa privacy</a>.
       </p>
       <button type="submit" className="btn btn--dark" style={{ alignSelf: 'flex-start' }} disabled={inCorso}>

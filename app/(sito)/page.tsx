@@ -88,6 +88,7 @@ export default async function Home() {
 
       <section style={{ padding: 'clamp(30px,5vw,50px) 0 0' }}>
         <div className="wrap" style={{ display: 'flex', flexDirection: 'column', gap: 'clamp(18px,3vw,28px)' }}>
+          <h2 className="sr-only">In primo piano</h2>
           <article className="feature">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={FOTO.corsi} srcSet={srcSetDi(FOTO.corsi)} sizes={MISURE.piena} alt="" loading="lazy" decoding="async" style={{ objectPosition: '50% 40%' }} />

@@ -124,7 +124,7 @@ export default function RecordTabs({ titoli, primati }: { titoli: Titolo[]; prim
                 )}
               </span>
             </div>
-            <span className="mono" style={{ fontSize: 12, color: 'rgba(20,22,26,.5)', paddingBottom: 14 }}>
+            <span className="mono" style={{ fontSize: 12, color: 'rgba(20,22,26,.66)', paddingBottom: 14 }}>
               {voci.length === 1 ? '1 primato' : `${voci.length} primati`}
             </span>
           </div>
@@ -143,12 +143,12 @@ export default function RecordTabs({ titoli, primati }: { titoli: Titolo[]; prim
                 <span style={{ flex: '1 1 160px', minWidth: 0, fontSize: 16, color: 'rgba(20,22,26,.78)' }}>
                   {nomeLeggibile(r.atleta)}
                   {/\d/.test(r.nascita ?? '') && (
-                    <span className="mono" style={{ marginLeft: 10, fontSize: 12, color: 'rgba(20,22,26,.5)', whiteSpace: 'nowrap' }}>
+                    <span className="mono" style={{ marginLeft: 10, fontSize: 12, color: 'rgba(20,22,26,.66)', whiteSpace: 'nowrap' }}>
                       classe {r.nascita}
                     </span>
                   )}
                 </span>
-                <span className="mono" style={{ flex: '0 0 62px', textAlign: 'right', fontSize: 13, color: 'rgba(20,22,26,.55)' }}>{r.anno || '—'}</span>
+                <span className="mono" style={{ flex: '0 0 62px', textAlign: 'right', fontSize: 13, color: 'rgba(20,22,26,.66)' }}>{r.anno || '—'}</span>
               </div>
             ))}
           </div>

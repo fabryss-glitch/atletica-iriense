@@ -38,7 +38,7 @@ export default function RicercaArticoli({ cat, q, totale }: { cat: string; q: st
           placeholder="Cerca un atleta, una gara, una città…"
           style={{ flex: '1 1 300px', fontSize: 15 }}
         />
-        <span className="mono" style={{ fontSize: 12, color: 'rgba(20,22,26,.5)', opacity: inCorso ? 0.5 : 1 }} aria-live="polite">
+        <span className="mono" style={{ fontSize: 12, color: 'rgba(20,22,26,.66)', opacity: inCorso ? 0.5 : 1 }} aria-live="polite">
           {totale === 1 ? '1 articolo' : `${totale} articoli`}
         </span>
       </div>

@@ -57,6 +57,7 @@ export default async function RisultatiPage({ searchParams }: Props) {
             </div>
           ) : (
             <div className="post-grid">
+              <h2 className="sr-only">Elenco degli articoli</h2>
               {risultato.articoli.map((a) => (
                 <PostCard key={a.slug} a={a} estratto titolo={23} />
               ))}

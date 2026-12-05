@@ -192,7 +192,7 @@ export default function RegolamentoPage() {
             <div key={c.nome} className="table-card__row" style={{ alignItems: 'baseline' }}>
               <span style={{ flex: '1 1 220px', minWidth: 0, fontWeight: 700, color: 'var(--ink)' }}>{c.nome}</span>
               <span style={{ flex: '1 1 200px', minWidth: 0, fontSize: 15 }}>{c.cosa}</span>
-              <span className="mono" style={{ flex: '0 0 auto', marginLeft: 'auto', fontSize: 12, color: 'rgba(20,22,26,.55)' }}>{c.dove}</span>
+              <span className="mono" style={{ flex: '0 0 auto', marginLeft: 'auto', fontSize: 12, color: 'rgba(20,22,26,.66)' }}>{c.dove}</span>
             </div>
           ))}
         </div>
@@ -200,7 +200,7 @@ export default function RegolamentoPage() {
 
       <section style={{ padding: 'clamp(20px,4vw,40px) 0 clamp(60px,9vw,100px)' }}>
         <div className="wrap">
-          <p style={{ margin: 0, fontSize: 14, color: 'rgba(20,22,26,.55)' }}>
+          <p style={{ margin: 0, fontSize: 14, color: 'rgba(20,22,26,.66)' }}>
             A.S.D. Atletica Iriense · Campo Giovani, Via Barbieri 182, 27058 Voghera (PV) · C.F. 95000870188 · P.IVA 01300700182 ·
             Regolamento del 30/10/2026. Per chiarimenti: <a href="mailto:atleticairiense@gmail.com">atleticairiense@gmail.com</a>.
           </p>
