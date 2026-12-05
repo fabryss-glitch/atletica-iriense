@@ -15,6 +15,8 @@ import {
   type VoceElenco,
 } from '@/lib/admin';
 import Login from './Login';
+import MenuAccount from './MenuAccount';
+import NuovaPassword from './NuovaPassword';
 import ElencoArticoli from './ElencoArticoli';
 import Editor from './Editor';
 import ImportView from './ImportView';
@@ -41,6 +43,8 @@ export default function AdminApp() {
   const [avviso, setAvviso] = useState<Avviso>(null);
   const [daEliminare, setDaEliminare] = useState<VoceElenco | null>(null);
   const [esportando, setEsportando] = useState(false);
+  // 'recupero': arrivati dal link dell'email "password dimenticata"; 'cambio': dal menu dell'account
+  const [password, setPassword] = useState<null | 'recupero' | 'cambio'>(null);
 
   const avvisa = useCallback((testo: string, errore = false) => setAvviso({ testo, errore, id: Date.now() }), []);
   const chiudiAvviso = useCallback(() => setAvviso(null), []);
@@ -53,7 +57,8 @@ export default function AdminApp() {
       setSessione(data.session ? 'dentro' : 'fuori');
       setEmail(data.session?.user.email ?? '');
     });
-    const { data } = db.auth.onAuthStateChange((_e, s) => {
+    const { data } = db.auth.onAuthStateChange((evento, s) => {
+      if (evento === 'PASSWORD_RECOVERY') setPassword('recupero');
       setSessione(s ? 'dentro' : 'fuori');
       setEmail(s?.user.email ?? '');
     });
@@ -161,6 +166,7 @@ export default function AdminApp() {
             </>
           )}
           <Link href="/" className="adm-home">{Icone.casa} Torna al sito</Link>
+          {dentro && <MenuAccount email={email} onCambiaPassword={() => setPassword('cambio')} onEsci={() => supabaseBrowser().auth.signOut()} />}
         </nav>
       </div>
     </header>
@@ -203,6 +209,16 @@ export default function AdminApp() {
     contenuto = <p style={{ padding: 60, textAlign: 'center', color: 'rgba(20,22,26,.6)' }}>Caricamento…</p>;
   } else if (sessione === 'fuori') {
     contenuto = <Login />;
+  } else if (password) {
+    contenuto = (
+      <NuovaPassword
+        onFatto={() => {
+          setPassword(null);
+          avvisa('Password aggiornata.');
+        }}
+        onAnnulla={password === 'cambio' ? () => setPassword(null) : undefined}
+      />
+    );
   } else if (vista.tipo === 'editor') {
     contenuto = (
       <Editor
@@ -276,7 +292,6 @@ export default function AdminApp() {
         onCambiaStato={alterna}
         onImport={() => vai({ tipo: 'import' })}
         onExport={esporta}
-        onEsci={() => supabaseBrowser().auth.signOut()}
       />
     ) : (
       <p style={{ padding: 60, textAlign: 'center', color: 'rgba(20,22,26,.6)' }}>Carico gli articoli…</p>

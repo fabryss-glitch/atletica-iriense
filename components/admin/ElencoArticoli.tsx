@@ -15,7 +15,6 @@ type Props = {
   onCambiaStato: (a: VoceElenco) => void;
   onImport: () => void;
   onExport: () => void;
-  onEsci: () => void;
   esportando: boolean;
 };
 
@@ -47,8 +46,7 @@ export default function ElencoArticoli(p: Props) {
             <div className="adm-kicker">Collection · Articoli</div>
             <h1 className="adm-title">Gestione articoli</h1>
             <p className="adm-sub">
-              {p.articoli.length} articoli · {pubblicati} pubblicati · accesso come {p.email}{' '}
-              <button onClick={p.onEsci} style={{ textDecoration: 'underline', color: 'var(--blue)', fontSize: 15 }}>Esci</button>
+              {p.articoli.length} articoli · {pubblicati} pubblicati
             </p>
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>

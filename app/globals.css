@@ -921,3 +921,13 @@ select.input, .select-wrap select { appearance: none; -webkit-appearance: none; 
 .corso__gruppo-nome { font-weight: 800; font-size: 17px; grid-column: 1 / -1; }
 .corso__gruppo-dati { font-size: 14px; color: rgba(20, 22, 26, 0.7); grid-column: 1 / -1; }
 @media (prefers-reduced-motion: reduce) { .corso__foto img, .corso__gruppo, .corso__gruppo::after { transition: none; } }
+
+/* ---------- Area riservata: menu dell'account e link testuali ---------- */
+.adm-account { position: relative; }
+.adm-account__menu { position: absolute; right: 0; top: calc(100% + 10px); z-index: 60; min-width: 240px; background: #fff; border: 1px solid rgba(20, 22, 26, 0.12); border-radius: 10px; box-shadow: 0 12px 32px rgba(20, 22, 26, 0.14); padding: 8px; display: flex; flex-direction: column; }
+.adm-account__chi { margin: 0; padding: 10px 12px 12px; font-size: 13px; color: rgba(20, 22, 26, 0.68); border-bottom: 1px solid rgba(20, 22, 26, 0.1); margin-bottom: 6px; }
+.adm-account__chi b { display: block; margin-top: 2px; font-size: 14px; color: var(--ink); word-break: break-all; }
+.adm-account__menu button { text-align: left; padding: 10px 12px; border-radius: 6px; font-size: 15px; font-weight: 600; color: var(--ink); }
+.adm-account__menu button:hover, .adm-account__menu button:focus-visible { background: rgba(63, 124, 196, 0.1); }
+.adm-account__menu .adm-account__esci { color: var(--red); }
+.adm-link { align-self: flex-start; font-size: 14px; font-weight: 600; color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
