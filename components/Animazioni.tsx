@@ -30,10 +30,22 @@ export default function Animazioni() {
       },
       { rootMargin: '0px 0px -12% 0px' },
     );
-    document.querySelectorAll(da).forEach((el) => {
+    const osserva = (radice: ParentNode) => radice.querySelectorAll(da).forEach((el) => {
       // quello che è già sullo schermo all'arrivo si anima subito
-      oss.observe(el);
+      if (!el.classList.contains('is-in')) oss.observe(el);
     });
+    osserva(document);
+    // anche gli elementi che arrivano dopo (contenuti caricati in un secondo momento, aggiornamenti della pagina)
+    const nuovi = new MutationObserver((cambi) => {
+      for (const c of cambi) {
+        c.addedNodes.forEach((n) => {
+          if (!(n instanceof Element)) return;
+          if (n.matches(da) && !n.classList.contains('is-in')) oss.observe(n);
+          osserva(n);
+        });
+      }
+    });
+    nuovi.observe(document.body, { childList: true, subtree: true });
 
     let frame = 0;
     const parallasse = () => {
@@ -55,6 +67,7 @@ export default function Animazioni() {
 
     return () => {
       oss.disconnect();
+      nuovi.disconnect();
       window.removeEventListener('scroll', programma);
       window.removeEventListener('resize', programma);
       if (frame) cancelAnimationFrame(frame);

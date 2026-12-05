@@ -79,7 +79,7 @@ export default function CorsiPage() {
         </div>
       </section>
 
-      <section style={{ padding: 'clamp(24px,4vw,44px) 0' }}>
+      <section style={{ padding: 'clamp(4px,1vw,12px) 0 clamp(24px,4vw,44px)' }}>
         <div className="wrap corsi-lista">
           <h2 className="sr-only">Corsi per fascia d&apos;età</h2>
           {FASCE.map((f) => (
