@@ -719,7 +719,7 @@ a.fb, a.fb:hover { color: #fff; text-decoration: none; }
   .tl__anno { right: 12px; transform: translateY(40%); font-size: clamp(56px, 18vw, 90px); }
   .tl__testo { grid-column: 1; padding: 44px 0 0; max-width: none; }
   .tl__prossima { display: none; }
-  .tl__linea { overflow-x: auto; scrollbar-width: none; padding: 0 0 4px; }
+  .tl__linea { overflow-x: auto; scrollbar-width: none; padding: 12px 0 10px; margin: -12px 0 -10px; }
   .tl__linea::-webkit-scrollbar { display: none; }
   .tl__linea li { flex: 0 0 72px; }
   .tl__linea::before, .tl__linea::after { display: none; }
